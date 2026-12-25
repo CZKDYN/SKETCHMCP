@@ -1,0 +1,955 @@
+{
+  "plan_electrical_layout": {
+    "$defs": {
+      "Exclusion": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,23}$",
+            "title": "Id",
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "access",
+              "obstacle",
+              "shade",
+              "equipment",
+              "other"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "outline_mm": {
+            "items": {
+              "items": {
+                "maximum": 1000000.0,
+                "minimum": -1000000.0,
+                "type": "number"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            },
+            "maxItems": 64,
+            "minItems": 3,
+            "title": "Outline Mm",
+            "type": "array"
+          },
+          "clearance_mm": {
+            "maximum": 1000000.0,
+            "minimum": 0,
+            "title": "Clearance Mm",
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "outline_mm",
+          "clearance_mm"
+        ],
+        "title": "Exclusion",
+        "type": "object"
+      },
+      "Pattern": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,23}$",
+            "title": "Id",
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "module",
+              "light",
+              "equipment"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "corner_mm": {
+            "items": {
+              "maximum": 1000000.0,
+              "minimum": -1000000.0,
+              "type": "number"
+            },
+            "maxItems": 2,
+            "minItems": 2,
+            "title": "Corner Mm",
+            "type": "array"
+          },
+          "width_mm": {
+            "maximum": 1000000.0,
+            "minimum": 1,
+            "title": "Width Mm",
+            "type": "number"
+          },
+          "depth_mm": {
+            "maximum": 1000000.0,
+            "minimum": 1,
+            "title": "Depth Mm",
+            "type": "number"
+          },
+          "height_mm": {
+            "maximum": 1000000.0,
+            "minimum": 1,
+            "title": "Height Mm",
+            "type": "number"
+          },
+          "lift_mm": {
+            "maximum": 1000000.0,
+            "minimum": 0,
+            "title": "Lift Mm",
+            "type": "number"
+          },
+          "rotation_deg": {
+            "default": 0.0,
+            "maximum": 360,
+            "minimum": -360,
+            "title": "Rotation Deg",
+            "type": "number"
+          },
+          "rows": {
+            "default": 1,
+            "maximum": 80,
+            "minimum": 1,
+            "title": "Rows",
+            "type": "integer"
+          },
+          "columns": {
+            "default": 1,
+            "maximum": 80,
+            "minimum": 1,
+            "title": "Columns",
+            "type": "integer"
+          },
+          "column_gap_mm": {
+            "anyOf": [
+              {
+                "maximum": 1000000.0,
+                "minimum": 0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Column Gap Mm"
+          },
+          "row_gap_mm": {
+            "anyOf": [
+              {
+                "maximum": 1000000.0,
+                "minimum": 0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Row Gap Mm"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "corner_mm",
+          "width_mm",
+          "depth_mm",
+          "height_mm",
+          "lift_mm"
+        ],
+        "title": "Pattern",
+        "type": "object"
+      },
+      "Port": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,23}$",
+            "title": "Id",
+            "type": "string"
+          },
+          "item": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,23}\\.[1-9][0-9]?\\.[1-9][0-9]?$",
+            "title": "Item",
+            "type": "string"
+          },
+          "side": {
+            "enum": [
+              "left",
+              "right",
+              "top",
+              "bottom"
+            ],
+            "title": "Side",
+            "type": "string"
+          },
+          "offset_mm": {
+            "maximum": 1000000.0,
+            "minimum": 0,
+            "title": "Offset Mm",
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "item",
+          "side",
+          "offset_mm"
+        ],
+        "title": "Port",
+        "type": "object"
+      },
+      "Route": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,23}$",
+            "title": "Id",
+            "type": "string"
+          },
+          "start_port": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,23}$",
+            "title": "Start Port",
+            "type": "string"
+          },
+          "end_port": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,23}$",
+            "title": "End Port",
+            "type": "string"
+          },
+          "via_mm": {
+            "items": {
+              "items": {
+                "maximum": 1000000.0,
+                "minimum": -1000000.0,
+                "type": "number"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            },
+            "maxItems": 10,
+            "title": "Via Mm",
+            "type": "array"
+          },
+          "elevation_mm": {
+            "maximum": 1000000.0,
+            "minimum": 0,
+            "title": "Elevation Mm",
+            "type": "number"
+          },
+          "diameter_mm": {
+            "maximum": 1000000.0,
+            "minimum": 1,
+            "title": "Diameter Mm",
+            "type": "number"
+          },
+          "bend_radius_mm": {
+            "maximum": 1000000.0,
+            "minimum": 1,
+            "title": "Bend Radius Mm",
+            "type": "number"
+          },
+          "clearance_mm": {
+            "maximum": 1000000.0,
+            "minimum": 0,
+            "title": "Clearance Mm",
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "start_port",
+          "end_port",
+          "elevation_mm",
+          "diameter_mm",
+          "bend_radius_mm",
+          "clearance_mm"
+        ],
+        "title": "Route",
+        "type": "object"
+      },
+      "Surface": {
+        "additionalProperties": false,
+        "properties": {
+          "path": {
+            "pattern": "^[1-9][0-9]{0,18}(\\.[1-9][0-9]{0,18}){0,31}$",
+            "title": "Path",
+            "type": "string"
+          },
+          "rings_mm": {
+            "items": {
+              "items": {
+                "items": {
+                  "maximum": 1000000000000.0,
+                  "minimum": -1000000000000.0,
+                  "type": "number"
+                },
+                "maxItems": 3,
+                "minItems": 3,
+                "type": "array"
+              },
+              "maxItems": 256,
+              "minItems": 3,
+              "type": "array"
+            },
+            "maxItems": 16,
+            "minItems": 1,
+            "title": "Rings Mm",
+            "type": "array"
+          }
+        },
+        "required": [
+          "path",
+          "rings_mm"
+        ],
+        "title": "Surface",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "host": {
+        "$ref": "#/$defs/Surface"
+      },
+      "origin_mm": {
+        "items": {
+          "maximum": 1000000000000.0,
+          "minimum": -1000000000000.0,
+          "type": "number"
+        },
+        "maxItems": 3,
+        "minItems": 3,
+        "title": "Origin Mm",
+        "type": "array"
+      },
+      "x_axis": {
+        "items": {
+          "maximum": 1000000000000.0,
+          "minimum": -1000000000000.0,
+          "type": "number"
+        },
+        "maxItems": 3,
+        "minItems": 3,
+        "title": "X Axis",
+        "type": "array"
+      },
+      "north_xy": {
+        "anyOf": [
+          {
+            "items": {
+              "maximum": 1000000.0,
+              "minimum": -1000000.0,
+              "type": "number"
+            },
+            "maxItems": 2,
+            "minItems": 2,
+            "type": "array"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "North Xy"
+      },
+      "host_confirmed": {
+        "default": false,
+        "title": "Host Confirmed",
+        "type": "boolean"
+      },
+      "obstacles_reviewed": {
+        "default": false,
+        "title": "Obstacles Reviewed",
+        "type": "boolean"
+      },
+      "setback_mm": {
+        "anyOf": [
+          {
+            "maximum": 1000000.0,
+            "minimum": 0,
+            "type": "number"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Setback Mm"
+      },
+      "min_gap_mm": {
+        "anyOf": [
+          {
+            "maximum": 1000000.0,
+            "minimum": 0,
+            "type": "number"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Min Gap Mm"
+      },
+      "min_light_spacing_mm": {
+        "anyOf": [
+          {
+            "maximum": 1000000.0,
+            "minimum": 0,
+            "type": "number"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Min Light Spacing Mm"
+      },
+      "exclusions": {
+        "items": {
+          "$ref": "#/$defs/Exclusion"
+        },
+        "maxItems": 16,
+        "title": "Exclusions",
+        "type": "array"
+      },
+      "patterns": {
+        "items": {
+          "$ref": "#/$defs/Pattern"
+        },
+        "maxItems": 20,
+        "minItems": 1,
+        "title": "Patterns",
+        "type": "array"
+      },
+      "ports": {
+        "items": {
+          "$ref": "#/$defs/Port"
+        },
+        "maxItems": 32,
+        "title": "Ports",
+        "type": "array"
+      },
+      "routes": {
+        "items": {
+          "$ref": "#/$defs/Route"
+        },
+        "maxItems": 8,
+        "title": "Routes",
+        "type": "array"
+      }
+    },
+    "required": [
+      "host",
+      "origin_mm",
+      "x_axis",
+      "patterns"
+    ],
+    "title": "Layout",
+    "type": "object"
+  },
+  "prepare_electrical_layout": {
+    "$defs": {
+      "Exclusion": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,23}$",
+            "title": "Id",
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "access",
+              "obstacle",
+              "shade",
+              "equipment",
+              "other"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "outline_mm": {
+            "items": {
+              "items": {
+                "maximum": 1000000.0,
+                "minimum": -1000000.0,
+                "type": "number"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            },
+            "maxItems": 64,
+            "minItems": 3,
+            "title": "Outline Mm",
+            "type": "array"
+          },
+          "clearance_mm": {
+            "maximum": 1000000.0,
+            "minimum": 0,
+            "title": "Clearance Mm",
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "outline_mm",
+          "clearance_mm"
+        ],
+        "title": "Exclusion",
+        "type": "object"
+      },
+      "Layout": {
+        "additionalProperties": false,
+        "properties": {
+          "host": {
+            "$ref": "#/$defs/Surface"
+          },
+          "origin_mm": {
+            "items": {
+              "maximum": 1000000000000.0,
+              "minimum": -1000000000000.0,
+              "type": "number"
+            },
+            "maxItems": 3,
+            "minItems": 3,
+            "title": "Origin Mm",
+            "type": "array"
+          },
+          "x_axis": {
+            "items": {
+              "maximum": 1000000000000.0,
+              "minimum": -1000000000000.0,
+              "type": "number"
+            },
+            "maxItems": 3,
+            "minItems": 3,
+            "title": "X Axis",
+            "type": "array"
+          },
+          "north_xy": {
+            "anyOf": [
+              {
+                "items": {
+                  "maximum": 1000000.0,
+                  "minimum": -1000000.0,
+                  "type": "number"
+                },
+                "maxItems": 2,
+                "minItems": 2,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "North Xy"
+          },
+          "host_confirmed": {
+            "default": false,
+            "title": "Host Confirmed",
+            "type": "boolean"
+          },
+          "obstacles_reviewed": {
+            "default": false,
+            "title": "Obstacles Reviewed",
+            "type": "boolean"
+          },
+          "setback_mm": {
+            "anyOf": [
+              {
+                "maximum": 1000000.0,
+                "minimum": 0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Setback Mm"
+          },
+          "min_gap_mm": {
+            "anyOf": [
+              {
+                "maximum": 1000000.0,
+                "minimum": 0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Min Gap Mm"
+          },
+          "min_light_spacing_mm": {
+            "anyOf": [
+              {
+                "maximum": 1000000.0,
+                "minimum": 0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Min Light Spacing Mm"
+          },
+          "exclusions": {
+            "items": {
+              "$ref": "#/$defs/Exclusion"
+            },
+            "maxItems": 16,
+            "title": "Exclusions",
+            "type": "array"
+          },
+          "patterns": {
+            "items": {
+              "$ref": "#/$defs/Pattern"
+            },
+            "maxItems": 20,
+            "minItems": 1,
+            "title": "Patterns",
+            "type": "array"
+          },
+          "ports": {
+            "items": {
+              "$ref": "#/$defs/Port"
+            },
+            "maxItems": 32,
+            "title": "Ports",
+            "type": "array"
+          },
+          "routes": {
+            "items": {
+              "$ref": "#/$defs/Route"
+            },
+            "maxItems": 8,
+            "title": "Routes",
+            "type": "array"
+          }
+        },
+        "required": [
+          "host",
+          "origin_mm",
+          "x_axis",
+          "patterns"
+        ],
+        "title": "Layout",
+        "type": "object"
+      },
+      "Pattern": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,23}$",
+            "title": "Id",
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "module",
+              "light",
+              "equipment"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "corner_mm": {
+            "items": {
+              "maximum": 1000000.0,
+              "minimum": -1000000.0,
+              "type": "number"
+            },
+            "maxItems": 2,
+            "minItems": 2,
+            "title": "Corner Mm",
+            "type": "array"
+          },
+          "width_mm": {
+            "maximum": 1000000.0,
+            "minimum": 1,
+            "title": "Width Mm",
+            "type": "number"
+          },
+          "depth_mm": {
+            "maximum": 1000000.0,
+            "minimum": 1,
+            "title": "Depth Mm",
+            "type": "number"
+          },
+          "height_mm": {
+            "maximum": 1000000.0,
+            "minimum": 1,
+            "title": "Height Mm",
+            "type": "number"
+          },
+          "lift_mm": {
+            "maximum": 1000000.0,
+            "minimum": 0,
+            "title": "Lift Mm",
+            "type": "number"
+          },
+          "rotation_deg": {
+            "default": 0.0,
+            "maximum": 360,
+            "minimum": -360,
+            "title": "Rotation Deg",
+            "type": "number"
+          },
+          "rows": {
+            "default": 1,
+            "maximum": 80,
+            "minimum": 1,
+            "title": "Rows",
+            "type": "integer"
+          },
+          "columns": {
+            "default": 1,
+            "maximum": 80,
+            "minimum": 1,
+            "title": "Columns",
+            "type": "integer"
+          },
+          "column_gap_mm": {
+            "anyOf": [
+              {
+                "maximum": 1000000.0,
+                "minimum": 0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Column Gap Mm"
+          },
+          "row_gap_mm": {
+            "anyOf": [
+              {
+                "maximum": 1000000.0,
+                "minimum": 0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Row Gap Mm"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "corner_mm",
+          "width_mm",
+          "depth_mm",
+          "height_mm",
+          "lift_mm"
+        ],
+        "title": "Pattern",
+        "type": "object"
+      },
+      "Port": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,23}$",
+            "title": "Id",
+            "type": "string"
+          },
+          "item": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,23}\\.[1-9][0-9]?\\.[1-9][0-9]?$",
+            "title": "Item",
+            "type": "string"
+          },
+          "side": {
+            "enum": [
+              "left",
+              "right",
+              "top",
+              "bottom"
+            ],
+            "title": "Side",
+            "type": "string"
+          },
+          "offset_mm": {
+            "maximum": 1000000.0,
+            "minimum": 0,
+            "title": "Offset Mm",
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "item",
+          "side",
+          "offset_mm"
+        ],
+        "title": "Port",
+        "type": "object"
+      },
+      "Route": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,23}$",
+            "title": "Id",
+            "type": "string"
+          },
+          "start_port": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,23}$",
+            "title": "Start Port",
+            "type": "string"
+          },
+          "end_port": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,23}$",
+            "title": "End Port",
+            "type": "string"
+          },
+          "via_mm": {
+            "items": {
+              "items": {
+                "maximum": 1000000.0,
+                "minimum": -1000000.0,
+                "type": "number"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            },
+            "maxItems": 10,
+            "title": "Via Mm",
+            "type": "array"
+          },
+          "elevation_mm": {
+            "maximum": 1000000.0,
+            "minimum": 0,
+            "title": "Elevation Mm",
+            "type": "number"
+          },
+          "diameter_mm": {
+            "maximum": 1000000.0,
+            "minimum": 1,
+            "title": "Diameter Mm",
+            "type": "number"
+          },
+          "bend_radius_mm": {
+            "maximum": 1000000.0,
+            "minimum": 1,
+            "title": "Bend Radius Mm",
+            "type": "number"
+          },
+          "clearance_mm": {
+            "maximum": 1000000.0,
+            "minimum": 0,
+            "title": "Clearance Mm",
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "start_port",
+          "end_port",
+          "elevation_mm",
+          "diameter_mm",
+          "bend_radius_mm",
+          "clearance_mm"
+        ],
+        "title": "Route",
+        "type": "object"
+      },
+      "Surface": {
+        "additionalProperties": false,
+        "properties": {
+          "path": {
+            "pattern": "^[1-9][0-9]{0,18}(\\.[1-9][0-9]{0,18}){0,31}$",
+            "title": "Path",
+            "type": "string"
+          },
+          "rings_mm": {
+            "items": {
+              "items": {
+                "items": {
+                  "maximum": 1000000000000.0,
+                  "minimum": -1000000000000.0,
+                  "type": "number"
+                },
+                "maxItems": 3,
+                "minItems": 3,
+                "type": "array"
+              },
+              "maxItems": 256,
+              "minItems": 3,
+              "type": "array"
+            },
+            "maxItems": 16,
+            "minItems": 1,
+            "title": "Rings Mm",
+            "type": "array"
+          }
+        },
+        "required": [
+          "path",
+          "rings_mm"
+        ],
+        "title": "Surface",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "instance_id": {
+        "pattern": "^[0-9a-f]{32}$",
+        "title": "Instance Id",
+        "type": "string"
+      },
+      "model_id": {
+        "pattern": "^[0-9a-f]{32}$",
+        "title": "Model Id",
+        "type": "string"
+      },
+      "revision": {
+        "minimum": 0,
+        "title": "Revision",
+        "type": "integer"
+      },
+      "session_id": {
+        "pattern": "^[0-9a-f]{32}$",
+        "title": "Session Id",
+        "type": "string"
+      },
+      "layout": {
+        "$ref": "#/$defs/Layout"
+      },
+      "fingerprint": {
+        "pattern": "^[a-f0-9]{64}$",
+        "title": "Fingerprint",
+        "type": "string"
+      }
+    },
+    "required": [
+      "instance_id",
+      "model_id",
+      "revision",
+      "session_id",
+      "layout",
+      "fingerprint"
+    ],
+    "title": "Prepare",
+    "type": "object"
+  }
+}

@@ -1,0 +1,82 @@
+"""Public errors are allowlisted. Never interpolate a path or peer-supplied message."""
+
+MESSAGES = {
+    "ARCH_INVALID": "Invalid architectural dimensions, host, opening spacing or dependency.",
+    "ARCH_CONFLICT": "Ownership, schema, identity or geometry changed. Preserve manual work and inspect the named element.",
+    "ARCH_LIMIT": "Architectural plan exceeds affected, shared or geometry budgets. No edit performed.",
+    "ARCH_UNSUPPORTED": "Unsupported architectural shape or placement.",
+    "ARCH_VERIFY": "Native measurements disagree with the architectural specification.",
+    "SNAPSHOT_UNAVAILABLE": "SketchUp cannot copy this untitled state. Keep it open and manually save to a new unused local filename before enrollment.",
+    "PROJECT_CONFLICT": "Project, source, working file or record changed. Preserve all copies and inspect their hashes.",
+    "RECOVERY_REQUIRED": "Check project status, operation journal and current measurements before continuing. Never replay.",
+    "STALE_PLAN": "Refresh occurrence, selection and plan on the current working document.",
+    "WORKING_REQUIRED": "Enroll and open the verified Working file before enabling editing.",
+    "UNSAFE_ROOT": "Select a short local unsynced folder without links using configure_workspace.py.",
+    "SNAPSHOT_REQUIRED": "The open state differs from disk. Authorize enrollment with snapshot=true to preserve it.",
+    "AMBIGUOUS_TARGET": "Target remapping was ambiguous. Review candidate paths.",
+    "NEIGHBOR_CHANGED": "Protected neighbor failed verification. Check operation status.",
+    "RAW_CONNECTED": "Cannot isolate this connected geometry safely.",
+    "HIDDEN": "Target or parent is hidden.",
+    "SPECIALIZED": "Unsupported dynamic or specialized definition.",
+    "GLUED": "Glued object requires manual review.",
+    "UNSAVED": "Preserve unsaved changes before switching. Only sync a verified Working file.",
+    "OPEN_FAILED": "Refresh active model and compare actual absolute path.",
+    "NAME_CONFLICT": "Destination exists. Preserve and reconcile both files.",
+    "BAD_IMAGE": "Native raster is missing, damaged, mismatched or could not be decoded.",
+    "EXPORT_FAILED": "Native image export failed. Check viewport availability and private storage.",
+    "IMAGE_IO": "Could not complete the private image transfer. Check storage and available space.",
+    "VIEW_DENIED": "Choose Allow Camera and Viewport in SketchUp for this model and authenticated session.",
+    "BAD_CAMERA": "Check eye, target, up, projection and framing parameters.",
+    "RESTORE_FAILED": "Check the active camera immediately. Stop further inspection until verified.",
+    "OUT_OF_FRAME": "Target is outside the requested camera frame. Use a fitted view or increase margin.",
+    "SNAPSHOT_MISSING": "Take a camera snapshot in the current authenticated model session first.",
+    "IMAGE_BUDGET": "Reduce resolution or use FILE delivery within the image response budget.",
+    "READ_ONLY": "Bind the active session using Enable Editing in the SketchUp TielSketch menu.",
+    "BACKUP_FAILED": "Could not verify a new SKP. Check private storage and free space before editing.",
+    "UNKNOWN_OUTCOME": "Never replay. Check get_operation_status and inspect the model and private backup.",
+    "TRANSACTION_FAILED": "SketchUp rejected the transaction. Inspect state before continuing.",
+    "TEST_ONLY": "Only an originally blank unsaved test document can be finalized.",
+    "EDIT_CONTEXT": "Exit active edit mode and check the container, face or resource scope.",
+    "INVALID_GEOMETRY": "Check dimensions, shape, tolerance, vectors and point order.",
+    "DIMENSION_MISMATCH": "Native dimensions missed tolerance. Check local axes, units and segmentation.",
+    "BAD_TRANSFORM": "Choose a well-conditioned invertible transformation.",
+    "NOT_SOLID": "A closed manifold solid is required. Inspect the profile and face paths.",
+    "ORIENTATION": "Inconsistent face winding. Check the profile and dimensions.",
+    "RADIUS_MISMATCH": "Place the source origin on the requested circle before arraying.",
+    "LOCKED": "Target or ancestor is locked. Inspect its path.",
+    "SHARED": "Make the shared ancestor unique and refresh occurrence paths first.",
+    "DELETE_DENIED": "Select one root container and use the separate native one-use delete authorization.",
+    "UNAVAILABLE": "Open a model in SketchUp 2026 and choose Extensions > TielSketch MCP > Connect.",
+    "AMBIGUOUS": "Multiple instances are available. Choose an instance_id from the returned list.",
+    "INSTANCE_CHANGED": "Instance changed. Select the new instance_id explicitly.",
+    "INSECURE_STORAGE": "Private runtime storage is unavailable or unsafe. Run the local setup check.",
+    "AUTH_FAILED": "Bridge authentication failed. Disconnect and reconnect from SketchUp.",
+    "PROTOCOL_ERROR": "Invalid, incomplete or mismatched bridge response.",
+    "VERSION_MISMATCH": "Update both the Ruby and Python packages to compatible versions.",
+    "BUSY": "The bridge is serving another client. Retry when idle.",
+    "TIMEOUT": "The read timed out. Check for a busy or modal SketchUp window.",
+    "CONNECTION_LOST": "Connection closed during the read. Retry after checking status.",
+    "TOO_LARGE": "Message limit exceeded. Request a smaller page or depth.",
+    "INVALID_ARGUMENT": "Check the arguments against the tool schema.",
+    "UNSUPPORTED": "This command is not in the command allowlist.",
+    "STALE_SESSION": "Session expired. Reconnect to the selected instance.",
+    "STALE_MODEL": "Model changed. Call get_active_model and use its new model_id.",
+    "STALE_REVISION": "Model contents changed. Start again on the first page.",
+    "MODEL_UNAVAILABLE": "Open a SketchUp model and try again.",
+    "ENTITY_NOT_FOUND": "Check the persistent ID and its complete instance path.",
+    "DUPLICATE": "Duplicate request refused.",
+    "LIMIT": "Inspection budget exceeded. Reduce depth or narrow the request.",
+    "HOST_ERROR": "SketchUp could not complete the operation. Check extension diagnostics.",
+    "INTERNAL_ERROR": "The adapter could not complete the request.",
+}
+
+
+class Fault(Exception):
+    def __init__(self, code: str, *, instances: list[str] | None = None):
+        self.code = (
+            code if isinstance(code, str) and code in MESSAGES else "PROTOCOL_ERROR"
+        )
+        self.details = {"code": self.code, "message": MESSAGES[self.code]}
+        if instances:
+            self.details["instances"] = instances
+        super().__init__(self.code)

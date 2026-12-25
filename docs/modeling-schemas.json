@@ -1,0 +1,2442 @@
+{
+  "create_geometry": {
+    "additionalProperties": false,
+    "properties": {
+      "instance_id": {
+        "pattern": "^[0-9a-f]{32}$",
+        "title": "Instance Id",
+        "type": "string"
+      },
+      "model_id": {
+        "pattern": "^[0-9a-f]{32}$",
+        "title": "Model Id",
+        "type": "string"
+      },
+      "revision": {
+        "minimum": 0,
+        "title": "Revision",
+        "type": "integer"
+      },
+      "session_id": {
+        "pattern": "^[0-9a-f]{32}$",
+        "title": "Session Id",
+        "type": "string"
+      },
+      "operation_id": {
+        "description": "New UUID hex without hyphens. Never retry a lost edit.",
+        "pattern": "^[0-9a-f]{32}$",
+        "title": "Operation Id",
+        "type": "string"
+      },
+      "action": {
+        "enum": [
+          "create_point",
+          "create_line",
+          "create_polyline",
+          "create_arc",
+          "create_circle",
+          "create_rectangle",
+          "create_polygon",
+          "create_face",
+          "create_box",
+          "create_cylinder",
+          "create_cone",
+          "create_sphere",
+          "create_prism",
+          "create_extrusion",
+          "create_sweep",
+          "create_pipe",
+          "create_hollow_box",
+          "push_pull_face"
+        ],
+        "title": "Action",
+        "type": "string"
+      },
+      "angle": {
+        "default": null,
+        "maximum": 1000000000000.0,
+        "minimum": -1000000000000.0,
+        "title": "Angle",
+        "type": "number"
+      },
+      "angle_unit": {
+        "default": null,
+        "enum": [
+          "deg",
+          "rad"
+        ],
+        "title": "Angle Unit",
+        "type": "string"
+      },
+      "attributes": {
+        "default": null,
+        "maxProperties": 32,
+        "minProperties": 1,
+        "patternProperties": {
+          "^[^\\x00-\\x1f]+$": {
+            "anyOf": [
+              {
+                "maxLength": 128,
+                "minLength": 1,
+                "pattern": "^[^\\x00-\\x1f]+$",
+                "type": "string"
+              },
+              {
+                "maximum": 1000000000000.0,
+                "minimum": -1000000000000.0,
+                "type": "number"
+              },
+              {
+                "type": "boolean"
+              }
+            ]
+          }
+        },
+        "propertyNames": {
+          "maxLength": 128,
+          "minLength": 1
+        },
+        "title": "Attributes",
+        "type": "object"
+      },
+      "closed": {
+        "default": null,
+        "title": "Closed",
+        "type": "boolean"
+      },
+      "depth": {
+        "default": null,
+        "exclusiveMinimum": 0,
+        "maximum": 1000000000000.0,
+        "minimum": -1000000000000.0,
+        "title": "Depth",
+        "type": "number"
+      },
+      "detail": {
+        "default": null,
+        "title": "Detail",
+        "type": "boolean"
+      },
+      "diameter": {
+        "default": null,
+        "exclusiveMinimum": 0,
+        "maximum": 1000000000000.0,
+        "minimum": -1000000000000.0,
+        "title": "Diameter",
+        "type": "number"
+      },
+      "distance": {
+        "default": null,
+        "maximum": 1000000000000.0,
+        "minimum": -1000000000000.0,
+        "title": "Distance",
+        "type": "number"
+      },
+      "end": {
+        "default": null,
+        "items": {
+          "maximum": 1000000000000.0,
+          "minimum": -1000000000000.0,
+          "type": "number"
+        },
+        "maxItems": 3,
+        "minItems": 3,
+        "title": "End",
+        "type": "array"
+      },
+      "expected_mm": {
+        "default": null,
+        "items": {
+          "maximum": 1000000000000.0,
+          "minimum": -1000000000000.0,
+          "type": "number"
+        },
+        "maxItems": 3,
+        "minItems": 3,
+        "title": "Expected Mm",
+        "type": "array"
+      },
+      "face": {
+        "default": null,
+        "title": "Face",
+        "type": "boolean"
+      },
+      "height": {
+        "default": null,
+        "exclusiveMinimum": 0,
+        "maximum": 1000000000000.0,
+        "minimum": -1000000000000.0,
+        "title": "Height",
+        "type": "number"
+      },
+      "length": {
+        "default": null,
+        "exclusiveMinimum": 0,
+        "maximum": 1000000000000.0,
+        "minimum": -1000000000000.0,
+        "title": "Length",
+        "type": "number"
+      },
+      "material": {
+        "default": null,
+        "maxLength": 128,
+        "minLength": 1,
+        "pattern": "^[^\\x00-\\x1f]+$",
+        "title": "Material",
+        "type": "string"
+      },
+      "name": {
+        "default": null,
+        "maxLength": 128,
+        "minLength": 1,
+        "pattern": "^[^\\x00-\\x1f]+$",
+        "title": "Name",
+        "type": "string"
+      },
+      "normal": {
+        "default": null,
+        "items": {
+          "maximum": 1000000000000.0,
+          "minimum": -1000000000000.0,
+          "type": "number"
+        },
+        "maxItems": 3,
+        "minItems": 3,
+        "title": "Normal",
+        "type": "array"
+      },
+      "origin": {
+        "default": null,
+        "items": {
+          "maximum": 1000000000000.0,
+          "minimum": -1000000000000.0,
+          "type": "number"
+        },
+        "maxItems": 3,
+        "minItems": 3,
+        "title": "Origin",
+        "type": "array"
+      },
+      "parent": {
+        "default": null,
+        "pattern": "^(?:[1-9]\\d{0,18}(?:\\.[1-9]\\d{0,18}){0,31}|\\$[a-zA-Z]\\w{0,31})$",
+        "title": "Parent",
+        "type": "string"
+      },
+      "points": {
+        "default": null,
+        "items": {
+          "items": {
+            "maximum": 1000000000000.0,
+            "minimum": -1000000000000.0,
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        "maxItems": 128,
+        "minItems": 2,
+        "title": "Points",
+        "type": "array"
+      },
+      "profile": {
+        "default": null,
+        "items": {
+          "items": {
+            "maximum": 1000000000000.0,
+            "minimum": -1000000000000.0,
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        "maxItems": 128,
+        "minItems": 2,
+        "title": "Profile",
+        "type": "array"
+      },
+      "radius": {
+        "default": null,
+        "exclusiveMinimum": 0,
+        "maximum": 1000000000000.0,
+        "minimum": -1000000000000.0,
+        "title": "Radius",
+        "type": "number"
+      },
+      "rotation": {
+        "default": null,
+        "maximum": 1000000000000.0,
+        "minimum": -1000000000000.0,
+        "title": "Rotation",
+        "type": "number"
+      },
+      "segments": {
+        "default": null,
+        "maximum": 192,
+        "minimum": 3,
+        "title": "Segments",
+        "type": "integer"
+      },
+      "space": {
+        "default": null,
+        "enum": [
+          "world",
+          "parent",
+          "local",
+          "active"
+        ],
+        "title": "Space",
+        "type": "string"
+      },
+      "start": {
+        "default": null,
+        "items": {
+          "maximum": 1000000000000.0,
+          "minimum": -1000000000000.0,
+          "type": "number"
+        },
+        "maxItems": 3,
+        "minItems": 3,
+        "title": "Start",
+        "type": "array"
+      },
+      "start_angle": {
+        "default": null,
+        "maximum": 1000000000000.0,
+        "minimum": -1000000000000.0,
+        "title": "Start Angle",
+        "type": "number"
+      },
+      "tag": {
+        "default": null,
+        "maxLength": 128,
+        "minLength": 1,
+        "pattern": "^[^\\x00-\\x1f]+$",
+        "title": "Tag",
+        "type": "string"
+      },
+      "target": {
+        "default": null,
+        "pattern": "^(?:[1-9]\\d{0,18}(?:\\.[1-9]\\d{0,18}){0,31}|\\$[a-zA-Z]\\w{0,31})$",
+        "title": "Target",
+        "type": "string"
+      },
+      "thickness": {
+        "default": null,
+        "exclusiveMinimum": 0,
+        "maximum": 1000000000000.0,
+        "minimum": -1000000000000.0,
+        "title": "Thickness",
+        "type": "number"
+      },
+      "tolerance_mm": {
+        "default": null,
+        "maximum": 1000000000000.0,
+        "minimum": 0,
+        "title": "Tolerance Mm",
+        "type": "number"
+      },
+      "top_radius": {
+        "default": null,
+        "maximum": 1000000000000.0,
+        "minimum": 0,
+        "title": "Top Radius",
+        "type": "number"
+      },
+      "unit": {
+        "default": null,
+        "enum": [
+          "mm",
+          "cm",
+          "m",
+          "in",
+          "ft"
+        ],
+        "title": "Unit",
+        "type": "string"
+      },
+      "width": {
+        "default": null,
+        "exclusiveMinimum": 0,
+        "maximum": 1000000000000.0,
+        "minimum": -1000000000000.0,
+        "title": "Width",
+        "type": "number"
+      },
+      "x_axis": {
+        "default": null,
+        "items": {
+          "maximum": 1000000000000.0,
+          "minimum": -1000000000000.0,
+          "type": "number"
+        },
+        "maxItems": 3,
+        "minItems": 3,
+        "title": "X Axis",
+        "type": "array"
+      }
+    },
+    "required": [
+      "instance_id",
+      "model_id",
+      "revision",
+      "session_id",
+      "operation_id",
+      "action"
+    ],
+    "title": "create_geometry",
+    "type": "object"
+  },
+  "transform_geometry": {
+    "additionalProperties": false,
+    "properties": {
+      "instance_id": {
+        "pattern": "^[0-9a-f]{32}$",
+        "title": "Instance Id",
+        "type": "string"
+      },
+      "model_id": {
+        "pattern": "^[0-9a-f]{32}$",
+        "title": "Model Id",
+        "type": "string"
+      },
+      "revision": {
+        "minimum": 0,
+        "title": "Revision",
+        "type": "integer"
+      },
+      "session_id": {
+        "pattern": "^[0-9a-f]{32}$",
+        "title": "Session Id",
+        "type": "string"
+      },
+      "operation_id": {
+        "description": "New UUID hex without hyphens. Never retry a lost edit.",
+        "pattern": "^[0-9a-f]{32}$",
+        "title": "Operation Id",
+        "type": "string"
+      },
+      "action": {
+        "enum": [
+          "move_entity",
+          "rotate_entity",
+          "scale_entity",
+          "resize_entity",
+          "copy_entity",
+          "mirror_entity",
+          "align_entities",
+          "distribute_entities",
+          "create_linear_array",
+          "create_rectangular_array",
+          "create_radial_array",
+          "transform_entities"
+        ],
+        "title": "Action",
+        "type": "string"
+      },
+      "angle": {
+        "default": null,
+        "maximum": 1000000000000.0,
+        "minimum": -1000000000000.0,
+        "title": "Angle",
+        "type": "number"
+      },
+      "angle_unit": {
+        "default": null,
+        "enum": [
+          "deg",
+          "rad"
+        ],
+        "title": "Angle Unit",
+        "type": "string"
+      },
+      "axis": {
+        "default": null,
+        "items": {
+          "maximum": 1000000000000.0,
+          "minimum": -1000000000000.0,
+          "type": "number"
+        },
+        "maxItems": 3,
+        "minItems": 3,
+        "title": "Axis",
+        "type": "array"
+      },
+      "axis_index": {
+        "default": null,
+        "enum": [
+          "x",
+          "y",
+          "z"
+        ],
+        "title": "Axis Index",
+        "type": "string"
+      },
+      "center": {
+        "default": null,
+        "items": {
+          "maximum": 1000000000000.0,
+          "minimum": -1000000000000.0,
+          "type": "number"
+        },
+        "maxItems": 3,
+        "minItems": 3,
+        "title": "Center",
+        "type": "array"
+      },
+      "column_axis": {
+        "default": null,
+        "items": {
+          "maximum": 1000000000000.0,
+          "minimum": -1000000000000.0,
+          "type": "number"
+        },
+        "maxItems": 3,
+        "minItems": 3,
+        "title": "Column Axis",
+        "type": "array"
+      },
+      "column_spacing": {
+        "default": null,
+        "exclusiveMinimum": 0,
+        "maximum": 1000000000000.0,
+        "minimum": -1000000000000.0,
+        "title": "Column Spacing",
+        "type": "number"
+      },
+      "columns": {
+        "default": null,
+        "maximum": 100,
+        "minimum": 1,
+        "title": "Columns",
+        "type": "integer"
+      },
+      "detail": {
+        "default": null,
+        "title": "Detail",
+        "type": "boolean"
+      },
+      "dimensions": {
+        "default": null,
+        "items": {
+          "maximum": 1000000000000.0,
+          "minimum": -1000000000000.0,
+          "type": "number"
+        },
+        "maxItems": 3,
+        "minItems": 3,
+        "title": "Dimensions",
+        "type": "array"
+      },
+      "direction": {
+        "default": null,
+        "items": {
+          "maximum": 1000000000000.0,
+          "minimum": -1000000000000.0,
+          "type": "number"
+        },
+        "maxItems": 3,
+        "minItems": 3,
+        "title": "Direction",
+        "type": "array"
+      },
+      "distribution": {
+        "default": null,
+        "enum": [
+          "centers",
+          "equal_gaps",
+          "gap",
+          "overall"
+        ],
+        "title": "Distribution",
+        "type": "string"
+      },
+      "edge": {
+        "default": null,
+        "enum": [
+          "min",
+          "max",
+          "center"
+        ],
+        "title": "Edge",
+        "type": "string"
+      },
+      "expected_mm": {
+        "default": null,
+        "items": {
+          "maximum": 1000000000000.0,
+          "minimum": -1000000000000.0,
+          "type": "number"
+        },
+        "maxItems": 3,
+        "minItems": 3,
+        "title": "Expected Mm",
+        "type": "array"
+      },
+      "factors": {
+        "anyOf": [
+          {
+            "exclusiveMinimum": 0,
+            "maximum": 1000000000000.0,
+            "minimum": -1000000000000.0,
+            "type": "number"
+          },
+          {
+            "items": {
+              "maximum": 1000000000000.0,
+              "minimum": -1000000000000.0,
+              "type": "number"
+            },
+            "maxItems": 3,
+            "minItems": 3,
+            "type": "array"
+          }
+        ],
+        "default": null,
+        "title": "Factors"
+      },
+      "gap": {
+        "default": null,
+        "maximum": 1000000000000.0,
+        "minimum": 0,
+        "title": "Gap",
+        "type": "number"
+      },
+      "independent": {
+        "default": null,
+        "title": "Independent",
+        "type": "boolean"
+      },
+      "length": {
+        "default": null,
+        "exclusiveMinimum": 0,
+        "maximum": 1000000000000.0,
+        "minimum": -1000000000000.0,
+        "title": "Length",
+        "type": "number"
+      },
+      "name": {
+        "default": null,
+        "maxLength": 128,
+        "minLength": 1,
+        "pattern": "^[^\\x00-\\x1f]+$",
+        "title": "Name",
+        "type": "string"
+      },
+      "normal": {
+        "default": null,
+        "items": {
+          "maximum": 1000000000000.0,
+          "minimum": -1000000000000.0,
+          "type": "number"
+        },
+        "maxItems": 3,
+        "minItems": 3,
+        "title": "Normal",
+        "type": "array"
+      },
+      "offset": {
+        "default": null,
+        "items": {
+          "maximum": 1000000000000.0,
+          "minimum": -1000000000000.0,
+          "type": "number"
+        },
+        "maxItems": 3,
+        "minItems": 3,
+        "title": "Offset",
+        "type": "array"
+      },
+      "orient": {
+        "default": null,
+        "title": "Orient",
+        "type": "boolean"
+      },
+      "pivot": {
+        "default": null,
+        "items": {
+          "maximum": 1000000000000.0,
+          "minimum": -1000000000000.0,
+          "type": "number"
+        },
+        "maxItems": 3,
+        "minItems": 3,
+        "title": "Pivot",
+        "type": "array"
+      },
+      "position": {
+        "default": null,
+        "items": {
+          "maximum": 1000000000000.0,
+          "minimum": -1000000000000.0,
+          "type": "number"
+        },
+        "maxItems": 3,
+        "minItems": 3,
+        "title": "Position",
+        "type": "array"
+      },
+      "quantity": {
+        "default": null,
+        "maximum": 100,
+        "minimum": 1,
+        "title": "Quantity",
+        "type": "integer"
+      },
+      "radius": {
+        "default": null,
+        "exclusiveMinimum": 0,
+        "maximum": 1000000000000.0,
+        "minimum": -1000000000000.0,
+        "title": "Radius",
+        "type": "number"
+      },
+      "row_axis": {
+        "default": null,
+        "items": {
+          "maximum": 1000000000000.0,
+          "minimum": -1000000000000.0,
+          "type": "number"
+        },
+        "maxItems": 3,
+        "minItems": 3,
+        "title": "Row Axis",
+        "type": "array"
+      },
+      "row_spacing": {
+        "default": null,
+        "exclusiveMinimum": 0,
+        "maximum": 1000000000000.0,
+        "minimum": -1000000000000.0,
+        "title": "Row Spacing",
+        "type": "number"
+      },
+      "rows": {
+        "default": null,
+        "maximum": 100,
+        "minimum": 1,
+        "title": "Rows",
+        "type": "integer"
+      },
+      "space": {
+        "default": null,
+        "enum": [
+          "world",
+          "parent",
+          "local",
+          "active"
+        ],
+        "title": "Space",
+        "type": "string"
+      },
+      "spacing": {
+        "default": null,
+        "exclusiveMinimum": 0,
+        "maximum": 1000000000000.0,
+        "minimum": -1000000000000.0,
+        "title": "Spacing",
+        "type": "number"
+      },
+      "target": {
+        "default": null,
+        "pattern": "^(?:[1-9]\\d{0,18}(?:\\.[1-9]\\d{0,18}){0,31}|\\$[a-zA-Z]\\w{0,31})$",
+        "title": "Target",
+        "type": "string"
+      },
+      "targets": {
+        "default": null,
+        "items": {
+          "pattern": "^(?:[1-9]\\d{0,18}(?:\\.[1-9]\\d{0,18}){0,31}|\\$[a-zA-Z]\\w{0,31})$",
+          "type": "string"
+        },
+        "maxItems": 100,
+        "minItems": 1,
+        "title": "Targets",
+        "type": "array"
+      },
+      "tolerance_mm": {
+        "default": null,
+        "maximum": 1000000000000.0,
+        "minimum": 0,
+        "title": "Tolerance Mm",
+        "type": "number"
+      },
+      "unit": {
+        "default": null,
+        "enum": [
+          "mm",
+          "cm",
+          "m",
+          "in",
+          "ft"
+        ],
+        "title": "Unit",
+        "type": "string"
+      }
+    },
+    "required": [
+      "instance_id",
+      "model_id",
+      "revision",
+      "session_id",
+      "operation_id",
+      "action"
+    ],
+    "title": "transform_geometry",
+    "type": "object"
+  },
+  "manage_entities": {
+    "additionalProperties": false,
+    "properties": {
+      "instance_id": {
+        "pattern": "^[0-9a-f]{32}$",
+        "title": "Instance Id",
+        "type": "string"
+      },
+      "model_id": {
+        "pattern": "^[0-9a-f]{32}$",
+        "title": "Model Id",
+        "type": "string"
+      },
+      "revision": {
+        "minimum": 0,
+        "title": "Revision",
+        "type": "integer"
+      },
+      "session_id": {
+        "pattern": "^[0-9a-f]{32}$",
+        "title": "Session Id",
+        "type": "string"
+      },
+      "operation_id": {
+        "description": "New UUID hex without hyphens. Never retry a lost edit.",
+        "pattern": "^[0-9a-f]{32}$",
+        "title": "Operation Id",
+        "type": "string"
+      },
+      "action": {
+        "enum": [
+          "create_group",
+          "create_component",
+          "group_entities",
+          "ungroup_entities",
+          "rename_entity",
+          "create_component_instance",
+          "convert_group_to_component",
+          "make_unique",
+          "lock_entity",
+          "unlock_entity",
+          "hide_entity",
+          "show_entity",
+          "select_entities",
+          "clear_selection",
+          "set_entity_attributes",
+          "update_entity_attributes"
+        ],
+        "title": "Action",
+        "type": "string"
+      },
+      "angle_unit": {
+        "default": null,
+        "enum": [
+          "deg",
+          "rad"
+        ],
+        "title": "Angle Unit",
+        "type": "string"
+      },
+      "attributes": {
+        "default": null,
+        "maxProperties": 32,
+        "minProperties": 1,
+        "patternProperties": {
+          "^[^\\x00-\\x1f]+$": {
+            "anyOf": [
+              {
+                "maxLength": 128,
+                "minLength": 1,
+                "pattern": "^[^\\x00-\\x1f]+$",
+                "type": "string"
+              },
+              {
+                "maximum": 1000000000000.0,
+                "minimum": -1000000000000.0,
+                "type": "number"
+              },
+              {
+                "type": "boolean"
+              }
+            ]
+          }
+        },
+        "propertyNames": {
+          "maxLength": 128,
+          "minLength": 1
+        },
+        "title": "Attributes",
+        "type": "object"
+      },
+      "detail": {
+        "default": null,
+        "title": "Detail",
+        "type": "boolean"
+      },
+      "material": {
+        "default": null,
+        "maxLength": 128,
+        "minLength": 1,
+        "pattern": "^[^\\x00-\\x1f]+$",
+        "title": "Material",
+        "type": "string"
+      },
+      "name": {
+        "default": null,
+        "maxLength": 128,
+        "minLength": 1,
+        "pattern": "^[^\\x00-\\x1f]+$",
+        "title": "Name",
+        "type": "string"
+      },
+      "normal": {
+        "default": null,
+        "items": {
+          "maximum": 1000000000000.0,
+          "minimum": -1000000000000.0,
+          "type": "number"
+        },
+        "maxItems": 3,
+        "minItems": 3,
+        "title": "Normal",
+        "type": "array"
+      },
+      "offset": {
+        "default": null,
+        "items": {
+          "maximum": 1000000000000.0,
+          "minimum": -1000000000000.0,
+          "type": "number"
+        },
+        "maxItems": 3,
+        "minItems": 3,
+        "title": "Offset",
+        "type": "array"
+      },
+      "origin": {
+        "default": null,
+        "items": {
+          "maximum": 1000000000000.0,
+          "minimum": -1000000000000.0,
+          "type": "number"
+        },
+        "maxItems": 3,
+        "minItems": 3,
+        "title": "Origin",
+        "type": "array"
+      },
+      "parent": {
+        "default": null,
+        "pattern": "^(?:[1-9]\\d{0,18}(?:\\.[1-9]\\d{0,18}){0,31}|\\$[a-zA-Z]\\w{0,31})$",
+        "title": "Parent",
+        "type": "string"
+      },
+      "rotation": {
+        "default": null,
+        "maximum": 1000000000000.0,
+        "minimum": -1000000000000.0,
+        "title": "Rotation",
+        "type": "number"
+      },
+      "space": {
+        "default": null,
+        "enum": [
+          "world",
+          "parent",
+          "local",
+          "active"
+        ],
+        "title": "Space",
+        "type": "string"
+      },
+      "tag": {
+        "default": null,
+        "maxLength": 128,
+        "minLength": 1,
+        "pattern": "^[^\\x00-\\x1f]+$",
+        "title": "Tag",
+        "type": "string"
+      },
+      "target": {
+        "default": null,
+        "pattern": "^(?:[1-9]\\d{0,18}(?:\\.[1-9]\\d{0,18}){0,31}|\\$[a-zA-Z]\\w{0,31})$",
+        "title": "Target",
+        "type": "string"
+      },
+      "targets": {
+        "default": null,
+        "items": {
+          "pattern": "^(?:[1-9]\\d{0,18}(?:\\.[1-9]\\d{0,18}){0,31}|\\$[a-zA-Z]\\w{0,31})$",
+          "type": "string"
+        },
+        "maxItems": 100,
+        "minItems": 1,
+        "title": "Targets",
+        "type": "array"
+      },
+      "unit": {
+        "default": null,
+        "enum": [
+          "mm",
+          "cm",
+          "m",
+          "in",
+          "ft"
+        ],
+        "title": "Unit",
+        "type": "string"
+      },
+      "x_axis": {
+        "default": null,
+        "items": {
+          "maximum": 1000000000000.0,
+          "minimum": -1000000000000.0,
+          "type": "number"
+        },
+        "maxItems": 3,
+        "minItems": 3,
+        "title": "X Axis",
+        "type": "array"
+      }
+    },
+    "required": [
+      "instance_id",
+      "model_id",
+      "revision",
+      "session_id",
+      "operation_id",
+      "action"
+    ],
+    "title": "manage_entities",
+    "type": "object"
+  },
+  "manage_materials": {
+    "additionalProperties": false,
+    "properties": {
+      "instance_id": {
+        "pattern": "^[0-9a-f]{32}$",
+        "title": "Instance Id",
+        "type": "string"
+      },
+      "model_id": {
+        "pattern": "^[0-9a-f]{32}$",
+        "title": "Model Id",
+        "type": "string"
+      },
+      "revision": {
+        "minimum": 0,
+        "title": "Revision",
+        "type": "integer"
+      },
+      "session_id": {
+        "pattern": "^[0-9a-f]{32}$",
+        "title": "Session Id",
+        "type": "string"
+      },
+      "operation_id": {
+        "description": "New UUID hex without hyphens. Never retry a lost edit.",
+        "pattern": "^[0-9a-f]{32}$",
+        "title": "Operation Id",
+        "type": "string"
+      },
+      "action": {
+        "enum": [
+          "create_material",
+          "apply_material",
+          "change_material_color",
+          "set_material_opacity",
+          "remove_material_assignment"
+        ],
+        "title": "Action",
+        "type": "string"
+      },
+      "angle_unit": {
+        "default": null,
+        "enum": [
+          "deg",
+          "rad"
+        ],
+        "title": "Angle Unit",
+        "type": "string"
+      },
+      "color": {
+        "anyOf": [
+          {
+            "pattern": "^#[a-fA-F0-9]{6}$",
+            "type": "string"
+          },
+          {
+            "items": {
+              "maximum": 255,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "maxItems": 3,
+            "minItems": 3,
+            "type": "array"
+          }
+        ],
+        "default": null,
+        "title": "Color"
+      },
+      "detail": {
+        "default": null,
+        "title": "Detail",
+        "type": "boolean"
+      },
+      "material": {
+        "default": null,
+        "maxLength": 128,
+        "minLength": 1,
+        "pattern": "^[^\\x00-\\x1f]+$",
+        "title": "Material",
+        "type": "string"
+      },
+      "name": {
+        "default": null,
+        "maxLength": 128,
+        "minLength": 1,
+        "pattern": "^[^\\x00-\\x1f]+$",
+        "title": "Name",
+        "type": "string"
+      },
+      "opacity": {
+        "default": null,
+        "maximum": 1,
+        "minimum": 0,
+        "title": "Opacity",
+        "type": "number"
+      },
+      "side": {
+        "default": null,
+        "enum": [
+          "front",
+          "back",
+          "both"
+        ],
+        "title": "Side",
+        "type": "string"
+      },
+      "target": {
+        "default": null,
+        "pattern": "^(?:[1-9]\\d{0,18}(?:\\.[1-9]\\d{0,18}){0,31}|\\$[a-zA-Z]\\w{0,31})$",
+        "title": "Target",
+        "type": "string"
+      },
+      "unit": {
+        "default": null,
+        "enum": [
+          "mm",
+          "cm",
+          "m",
+          "in",
+          "ft"
+        ],
+        "title": "Unit",
+        "type": "string"
+      }
+    },
+    "required": [
+      "instance_id",
+      "model_id",
+      "revision",
+      "session_id",
+      "operation_id",
+      "action"
+    ],
+    "title": "manage_materials",
+    "type": "object"
+  },
+  "manage_tags": {
+    "additionalProperties": false,
+    "properties": {
+      "instance_id": {
+        "pattern": "^[0-9a-f]{32}$",
+        "title": "Instance Id",
+        "type": "string"
+      },
+      "model_id": {
+        "pattern": "^[0-9a-f]{32}$",
+        "title": "Model Id",
+        "type": "string"
+      },
+      "revision": {
+        "minimum": 0,
+        "title": "Revision",
+        "type": "integer"
+      },
+      "session_id": {
+        "pattern": "^[0-9a-f]{32}$",
+        "title": "Session Id",
+        "type": "string"
+      },
+      "operation_id": {
+        "description": "New UUID hex without hyphens. Never retry a lost edit.",
+        "pattern": "^[0-9a-f]{32}$",
+        "title": "Operation Id",
+        "type": "string"
+      },
+      "action": {
+        "enum": [
+          "create_tag",
+          "assign_tag",
+          "rename_tag",
+          "set_tag_visibility",
+          "create_tag_folder",
+          "organize_entities"
+        ],
+        "title": "Action",
+        "type": "string"
+      },
+      "angle_unit": {
+        "default": null,
+        "enum": [
+          "deg",
+          "rad"
+        ],
+        "title": "Angle Unit",
+        "type": "string"
+      },
+      "detail": {
+        "default": null,
+        "title": "Detail",
+        "type": "boolean"
+      },
+      "folder": {
+        "default": null,
+        "maxLength": 128,
+        "minLength": 1,
+        "pattern": "^[^\\x00-\\x1f]+$",
+        "title": "Folder",
+        "type": "string"
+      },
+      "name": {
+        "default": null,
+        "maxLength": 128,
+        "minLength": 1,
+        "pattern": "^[^\\x00-\\x1f]+$",
+        "title": "Name",
+        "type": "string"
+      },
+      "tag": {
+        "default": null,
+        "maxLength": 128,
+        "minLength": 1,
+        "pattern": "^[^\\x00-\\x1f]+$",
+        "title": "Tag",
+        "type": "string"
+      },
+      "target": {
+        "default": null,
+        "pattern": "^(?:[1-9]\\d{0,18}(?:\\.[1-9]\\d{0,18}){0,31}|\\$[a-zA-Z]\\w{0,31})$",
+        "title": "Target",
+        "type": "string"
+      },
+      "targets": {
+        "default": null,
+        "items": {
+          "pattern": "^(?:[1-9]\\d{0,18}(?:\\.[1-9]\\d{0,18}){0,31}|\\$[a-zA-Z]\\w{0,31})$",
+          "type": "string"
+        },
+        "maxItems": 100,
+        "minItems": 1,
+        "title": "Targets",
+        "type": "array"
+      },
+      "unit": {
+        "default": null,
+        "enum": [
+          "mm",
+          "cm",
+          "m",
+          "in",
+          "ft"
+        ],
+        "title": "Unit",
+        "type": "string"
+      },
+      "visible": {
+        "default": null,
+        "title": "Visible",
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "instance_id",
+      "model_id",
+      "revision",
+      "session_id",
+      "operation_id",
+      "action"
+    ],
+    "title": "manage_tags",
+    "type": "object"
+  },
+  "inspect_properties": {
+    "additionalProperties": false,
+    "properties": {
+      "instance_id": {
+        "pattern": "^[0-9a-f]{32}$",
+        "title": "Instance Id",
+        "type": "string"
+      },
+      "model_id": {
+        "pattern": "^[0-9a-f]{32}$",
+        "title": "Model Id",
+        "type": "string"
+      },
+      "revision": {
+        "minimum": 0,
+        "title": "Revision",
+        "type": "integer"
+      },
+      "action": {
+        "enum": [
+          "get_entity_attributes",
+          "get_entity_material",
+          "list_material_usage",
+          "get_tag_entities"
+        ],
+        "title": "Action",
+        "type": "string"
+      },
+      "angle_unit": {
+        "default": null,
+        "enum": [
+          "deg",
+          "rad"
+        ],
+        "title": "Angle Unit",
+        "type": "string"
+      },
+      "detail": {
+        "default": null,
+        "title": "Detail",
+        "type": "boolean"
+      },
+      "material": {
+        "default": null,
+        "maxLength": 128,
+        "minLength": 1,
+        "pattern": "^[^\\x00-\\x1f]+$",
+        "title": "Material",
+        "type": "string"
+      },
+      "tag": {
+        "default": null,
+        "maxLength": 128,
+        "minLength": 1,
+        "pattern": "^[^\\x00-\\x1f]+$",
+        "title": "Tag",
+        "type": "string"
+      },
+      "target": {
+        "default": null,
+        "pattern": "^(?:[1-9]\\d{0,18}(?:\\.[1-9]\\d{0,18}){0,31}|\\$[a-zA-Z]\\w{0,31})$",
+        "title": "Target",
+        "type": "string"
+      },
+      "unit": {
+        "default": null,
+        "enum": [
+          "mm",
+          "cm",
+          "m",
+          "in",
+          "ft"
+        ],
+        "title": "Unit",
+        "type": "string"
+      }
+    },
+    "required": [
+      "instance_id",
+      "model_id",
+      "revision",
+      "action"
+    ],
+    "title": "inspect_properties",
+    "type": "object"
+  },
+  "measure_geometry": {
+    "additionalProperties": false,
+    "properties": {
+      "instance_id": {
+        "pattern": "^[0-9a-f]{32}$",
+        "title": "Instance Id",
+        "type": "string"
+      },
+      "model_id": {
+        "pattern": "^[0-9a-f]{32}$",
+        "title": "Model Id",
+        "type": "string"
+      },
+      "revision": {
+        "minimum": 0,
+        "title": "Revision",
+        "type": "integer"
+      },
+      "action": {
+        "enum": [
+          "measure_face_area",
+          "measure_surface_area",
+          "measure_volume",
+          "measure_perimeter",
+          "measure_height",
+          "measure_slope",
+          "get_face_normal",
+          "get_face_vertices",
+          "get_entity_center",
+          "get_world_coordinates",
+          "get_entity_dimensions",
+          "get_bounding_box",
+          "check_solid",
+          "validate_geometry",
+          "verify_dimensions",
+          "check_intersections",
+          "check_clearance",
+          "measure_distance",
+          "measure_angle"
+        ],
+        "title": "Action",
+        "type": "string"
+      },
+      "angle_unit": {
+        "default": null,
+        "enum": [
+          "deg",
+          "rad"
+        ],
+        "title": "Angle Unit",
+        "type": "string"
+      },
+      "clearance_mm": {
+        "default": null,
+        "maximum": 1000000000000.0,
+        "minimum": 0,
+        "title": "Clearance Mm",
+        "type": "number"
+      },
+      "detail": {
+        "default": null,
+        "title": "Detail",
+        "type": "boolean"
+      },
+      "end": {
+        "default": null,
+        "items": {
+          "maximum": 1000000000000.0,
+          "minimum": -1000000000000.0,
+          "type": "number"
+        },
+        "maxItems": 3,
+        "minItems": 3,
+        "title": "End",
+        "type": "array"
+      },
+      "expected_mm": {
+        "default": null,
+        "items": {
+          "maximum": 1000000000000.0,
+          "minimum": -1000000000000.0,
+          "type": "number"
+        },
+        "maxItems": 3,
+        "minItems": 3,
+        "title": "Expected Mm",
+        "type": "array"
+      },
+      "other": {
+        "default": null,
+        "pattern": "^(?:[1-9]\\d{0,18}(?:\\.[1-9]\\d{0,18}){0,31}|\\$[a-zA-Z]\\w{0,31})$",
+        "title": "Other",
+        "type": "string"
+      },
+      "space": {
+        "default": null,
+        "enum": [
+          "world",
+          "parent",
+          "local",
+          "active"
+        ],
+        "title": "Space",
+        "type": "string"
+      },
+      "start": {
+        "default": null,
+        "items": {
+          "maximum": 1000000000000.0,
+          "minimum": -1000000000000.0,
+          "type": "number"
+        },
+        "maxItems": 3,
+        "minItems": 3,
+        "title": "Start",
+        "type": "array"
+      },
+      "target": {
+        "default": null,
+        "pattern": "^(?:[1-9]\\d{0,18}(?:\\.[1-9]\\d{0,18}){0,31}|\\$[a-zA-Z]\\w{0,31})$",
+        "title": "Target",
+        "type": "string"
+      },
+      "tolerance_mm": {
+        "default": null,
+        "maximum": 1000000000000.0,
+        "minimum": 0,
+        "title": "Tolerance Mm",
+        "type": "number"
+      },
+      "unit": {
+        "default": null,
+        "enum": [
+          "mm",
+          "cm",
+          "m",
+          "in",
+          "ft"
+        ],
+        "title": "Unit",
+        "type": "string"
+      },
+      "vector_a": {
+        "default": null,
+        "items": {
+          "maximum": 1000000000000.0,
+          "minimum": -1000000000000.0,
+          "type": "number"
+        },
+        "maxItems": 3,
+        "minItems": 3,
+        "title": "Vector A",
+        "type": "array"
+      },
+      "vector_b": {
+        "default": null,
+        "items": {
+          "maximum": 1000000000000.0,
+          "minimum": -1000000000000.0,
+          "type": "number"
+        },
+        "maxItems": 3,
+        "minItems": 3,
+        "title": "Vector B",
+        "type": "array"
+      }
+    },
+    "required": [
+      "instance_id",
+      "model_id",
+      "revision",
+      "action"
+    ],
+    "title": "measure_geometry",
+    "type": "object"
+  },
+  "delete_entity": {
+    "additionalProperties": false,
+    "properties": {
+      "instance_id": {
+        "pattern": "^[0-9a-f]{32}$",
+        "title": "Instance Id",
+        "type": "string"
+      },
+      "model_id": {
+        "pattern": "^[0-9a-f]{32}$",
+        "title": "Model Id",
+        "type": "string"
+      },
+      "revision": {
+        "minimum": 0,
+        "title": "Revision",
+        "type": "integer"
+      },
+      "session_id": {
+        "pattern": "^[0-9a-f]{32}$",
+        "title": "Session Id",
+        "type": "string"
+      },
+      "operation_id": {
+        "description": "New UUID hex without hyphens. Never retry a lost edit.",
+        "pattern": "^[0-9a-f]{32}$",
+        "title": "Operation Id",
+        "type": "string"
+      },
+      "action": {
+        "const": "delete_entity",
+        "default": "delete_entity",
+        "title": "Action",
+        "type": "string"
+      },
+      "angle_unit": {
+        "default": null,
+        "enum": [
+          "deg",
+          "rad"
+        ],
+        "title": "Angle Unit",
+        "type": "string"
+      },
+      "detail": {
+        "default": null,
+        "title": "Detail",
+        "type": "boolean"
+      },
+      "target": {
+        "default": null,
+        "pattern": "^(?:[1-9]\\d{0,18}(?:\\.[1-9]\\d{0,18}){0,31}|\\$[a-zA-Z]\\w{0,31})$",
+        "title": "Target",
+        "type": "string"
+      },
+      "unit": {
+        "default": null,
+        "enum": [
+          "mm",
+          "cm",
+          "m",
+          "in",
+          "ft"
+        ],
+        "title": "Unit",
+        "type": "string"
+      }
+    },
+    "required": [
+      "instance_id",
+      "model_id",
+      "revision",
+      "session_id",
+      "operation_id"
+    ],
+    "title": "delete_entity",
+    "type": "object"
+  },
+  "execute_modeling_batch": {
+    "$defs": {
+      "Step": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "create_point",
+              "create_line",
+              "create_polyline",
+              "create_arc",
+              "create_circle",
+              "create_rectangle",
+              "create_polygon",
+              "create_face",
+              "create_box",
+              "create_cylinder",
+              "create_cone",
+              "create_sphere",
+              "create_prism",
+              "create_extrusion",
+              "create_sweep",
+              "create_pipe",
+              "create_hollow_box",
+              "push_pull_face",
+              "move_entity",
+              "rotate_entity",
+              "scale_entity",
+              "resize_entity",
+              "copy_entity",
+              "mirror_entity",
+              "align_entities",
+              "distribute_entities",
+              "create_linear_array",
+              "create_rectangular_array",
+              "create_radial_array",
+              "transform_entities",
+              "create_group",
+              "create_component",
+              "group_entities",
+              "ungroup_entities",
+              "rename_entity",
+              "create_component_instance",
+              "convert_group_to_component",
+              "make_unique",
+              "lock_entity",
+              "unlock_entity",
+              "hide_entity",
+              "show_entity",
+              "set_entity_attributes",
+              "update_entity_attributes",
+              "create_material",
+              "apply_material",
+              "change_material_color",
+              "set_material_opacity",
+              "remove_material_assignment",
+              "create_tag",
+              "assign_tag",
+              "rename_tag",
+              "set_tag_visibility",
+              "create_tag_folder",
+              "organize_entities"
+            ],
+            "title": "Action",
+            "type": "string"
+          },
+          "alias": {
+            "default": null,
+            "pattern": "^[a-zA-Z][a-zA-Z0-9_]{0,31}$",
+            "title": "Alias",
+            "type": "string"
+          },
+          "angle": {
+            "default": null,
+            "maximum": 1000000000000.0,
+            "minimum": -1000000000000.0,
+            "title": "Angle",
+            "type": "number"
+          },
+          "angle_unit": {
+            "default": null,
+            "enum": [
+              "deg",
+              "rad"
+            ],
+            "title": "Angle Unit",
+            "type": "string"
+          },
+          "attributes": {
+            "default": null,
+            "maxProperties": 32,
+            "minProperties": 1,
+            "patternProperties": {
+              "^[^\\x00-\\x1f]+$": {
+                "anyOf": [
+                  {
+                    "maxLength": 128,
+                    "minLength": 1,
+                    "pattern": "^[^\\x00-\\x1f]+$",
+                    "type": "string"
+                  },
+                  {
+                    "maximum": 1000000000000.0,
+                    "minimum": -1000000000000.0,
+                    "type": "number"
+                  },
+                  {
+                    "type": "boolean"
+                  }
+                ]
+              }
+            },
+            "propertyNames": {
+              "maxLength": 128,
+              "minLength": 1
+            },
+            "title": "Attributes",
+            "type": "object"
+          },
+          "axis": {
+            "default": null,
+            "items": {
+              "maximum": 1000000000000.0,
+              "minimum": -1000000000000.0,
+              "type": "number"
+            },
+            "maxItems": 3,
+            "minItems": 3,
+            "title": "Axis",
+            "type": "array"
+          },
+          "axis_index": {
+            "default": null,
+            "enum": [
+              "x",
+              "y",
+              "z"
+            ],
+            "title": "Axis Index",
+            "type": "string"
+          },
+          "center": {
+            "default": null,
+            "items": {
+              "maximum": 1000000000000.0,
+              "minimum": -1000000000000.0,
+              "type": "number"
+            },
+            "maxItems": 3,
+            "minItems": 3,
+            "title": "Center",
+            "type": "array"
+          },
+          "closed": {
+            "default": null,
+            "title": "Closed",
+            "type": "boolean"
+          },
+          "color": {
+            "anyOf": [
+              {
+                "pattern": "^#[a-fA-F0-9]{6}$",
+                "type": "string"
+              },
+              {
+                "items": {
+                  "maximum": 255,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "maxItems": 3,
+                "minItems": 3,
+                "type": "array"
+              }
+            ],
+            "default": null,
+            "title": "Color"
+          },
+          "column_axis": {
+            "default": null,
+            "items": {
+              "maximum": 1000000000000.0,
+              "minimum": -1000000000000.0,
+              "type": "number"
+            },
+            "maxItems": 3,
+            "minItems": 3,
+            "title": "Column Axis",
+            "type": "array"
+          },
+          "column_spacing": {
+            "default": null,
+            "exclusiveMinimum": 0,
+            "maximum": 1000000000000.0,
+            "minimum": -1000000000000.0,
+            "title": "Column Spacing",
+            "type": "number"
+          },
+          "columns": {
+            "default": null,
+            "maximum": 100,
+            "minimum": 1,
+            "title": "Columns",
+            "type": "integer"
+          },
+          "depth": {
+            "default": null,
+            "exclusiveMinimum": 0,
+            "maximum": 1000000000000.0,
+            "minimum": -1000000000000.0,
+            "title": "Depth",
+            "type": "number"
+          },
+          "diameter": {
+            "default": null,
+            "exclusiveMinimum": 0,
+            "maximum": 1000000000000.0,
+            "minimum": -1000000000000.0,
+            "title": "Diameter",
+            "type": "number"
+          },
+          "dimensions": {
+            "default": null,
+            "items": {
+              "maximum": 1000000000000.0,
+              "minimum": -1000000000000.0,
+              "type": "number"
+            },
+            "maxItems": 3,
+            "minItems": 3,
+            "title": "Dimensions",
+            "type": "array"
+          },
+          "direction": {
+            "default": null,
+            "items": {
+              "maximum": 1000000000000.0,
+              "minimum": -1000000000000.0,
+              "type": "number"
+            },
+            "maxItems": 3,
+            "minItems": 3,
+            "title": "Direction",
+            "type": "array"
+          },
+          "distance": {
+            "default": null,
+            "maximum": 1000000000000.0,
+            "minimum": -1000000000000.0,
+            "title": "Distance",
+            "type": "number"
+          },
+          "distribution": {
+            "default": null,
+            "enum": [
+              "centers",
+              "equal_gaps",
+              "gap",
+              "overall"
+            ],
+            "title": "Distribution",
+            "type": "string"
+          },
+          "edge": {
+            "default": null,
+            "enum": [
+              "min",
+              "max",
+              "center"
+            ],
+            "title": "Edge",
+            "type": "string"
+          },
+          "end": {
+            "default": null,
+            "items": {
+              "maximum": 1000000000000.0,
+              "minimum": -1000000000000.0,
+              "type": "number"
+            },
+            "maxItems": 3,
+            "minItems": 3,
+            "title": "End",
+            "type": "array"
+          },
+          "expected_mm": {
+            "default": null,
+            "items": {
+              "maximum": 1000000000000.0,
+              "minimum": -1000000000000.0,
+              "type": "number"
+            },
+            "maxItems": 3,
+            "minItems": 3,
+            "title": "Expected Mm",
+            "type": "array"
+          },
+          "face": {
+            "default": null,
+            "title": "Face",
+            "type": "boolean"
+          },
+          "factors": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0,
+                "maximum": 1000000000000.0,
+                "minimum": -1000000000000.0,
+                "type": "number"
+              },
+              {
+                "items": {
+                  "maximum": 1000000000000.0,
+                  "minimum": -1000000000000.0,
+                  "type": "number"
+                },
+                "maxItems": 3,
+                "minItems": 3,
+                "type": "array"
+              }
+            ],
+            "default": null,
+            "title": "Factors"
+          },
+          "folder": {
+            "default": null,
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[^\\x00-\\x1f]+$",
+            "title": "Folder",
+            "type": "string"
+          },
+          "gap": {
+            "default": null,
+            "maximum": 1000000000000.0,
+            "minimum": 0,
+            "title": "Gap",
+            "type": "number"
+          },
+          "height": {
+            "default": null,
+            "exclusiveMinimum": 0,
+            "maximum": 1000000000000.0,
+            "minimum": -1000000000000.0,
+            "title": "Height",
+            "type": "number"
+          },
+          "independent": {
+            "default": null,
+            "title": "Independent",
+            "type": "boolean"
+          },
+          "length": {
+            "default": null,
+            "exclusiveMinimum": 0,
+            "maximum": 1000000000000.0,
+            "minimum": -1000000000000.0,
+            "title": "Length",
+            "type": "number"
+          },
+          "material": {
+            "default": null,
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[^\\x00-\\x1f]+$",
+            "title": "Material",
+            "type": "string"
+          },
+          "name": {
+            "default": null,
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[^\\x00-\\x1f]+$",
+            "title": "Name",
+            "type": "string"
+          },
+          "normal": {
+            "default": null,
+            "items": {
+              "maximum": 1000000000000.0,
+              "minimum": -1000000000000.0,
+              "type": "number"
+            },
+            "maxItems": 3,
+            "minItems": 3,
+            "title": "Normal",
+            "type": "array"
+          },
+          "offset": {
+            "default": null,
+            "items": {
+              "maximum": 1000000000000.0,
+              "minimum": -1000000000000.0,
+              "type": "number"
+            },
+            "maxItems": 3,
+            "minItems": 3,
+            "title": "Offset",
+            "type": "array"
+          },
+          "opacity": {
+            "default": null,
+            "maximum": 1,
+            "minimum": 0,
+            "title": "Opacity",
+            "type": "number"
+          },
+          "orient": {
+            "default": null,
+            "title": "Orient",
+            "type": "boolean"
+          },
+          "origin": {
+            "default": null,
+            "items": {
+              "maximum": 1000000000000.0,
+              "minimum": -1000000000000.0,
+              "type": "number"
+            },
+            "maxItems": 3,
+            "minItems": 3,
+            "title": "Origin",
+            "type": "array"
+          },
+          "parent": {
+            "default": null,
+            "pattern": "^(?:[1-9]\\d{0,18}(?:\\.[1-9]\\d{0,18}){0,31}|\\$[a-zA-Z]\\w{0,31})$",
+            "title": "Parent",
+            "type": "string"
+          },
+          "pivot": {
+            "default": null,
+            "items": {
+              "maximum": 1000000000000.0,
+              "minimum": -1000000000000.0,
+              "type": "number"
+            },
+            "maxItems": 3,
+            "minItems": 3,
+            "title": "Pivot",
+            "type": "array"
+          },
+          "points": {
+            "default": null,
+            "items": {
+              "items": {
+                "maximum": 1000000000000.0,
+                "minimum": -1000000000000.0,
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            "maxItems": 128,
+            "minItems": 2,
+            "title": "Points",
+            "type": "array"
+          },
+          "position": {
+            "default": null,
+            "items": {
+              "maximum": 1000000000000.0,
+              "minimum": -1000000000000.0,
+              "type": "number"
+            },
+            "maxItems": 3,
+            "minItems": 3,
+            "title": "Position",
+            "type": "array"
+          },
+          "profile": {
+            "default": null,
+            "items": {
+              "items": {
+                "maximum": 1000000000000.0,
+                "minimum": -1000000000000.0,
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            "maxItems": 128,
+            "minItems": 2,
+            "title": "Profile",
+            "type": "array"
+          },
+          "quantity": {
+            "default": null,
+            "maximum": 100,
+            "minimum": 1,
+            "title": "Quantity",
+            "type": "integer"
+          },
+          "radius": {
+            "default": null,
+            "exclusiveMinimum": 0,
+            "maximum": 1000000000000.0,
+            "minimum": -1000000000000.0,
+            "title": "Radius",
+            "type": "number"
+          },
+          "rotation": {
+            "default": null,
+            "maximum": 1000000000000.0,
+            "minimum": -1000000000000.0,
+            "title": "Rotation",
+            "type": "number"
+          },
+          "row_axis": {
+            "default": null,
+            "items": {
+              "maximum": 1000000000000.0,
+              "minimum": -1000000000000.0,
+              "type": "number"
+            },
+            "maxItems": 3,
+            "minItems": 3,
+            "title": "Row Axis",
+            "type": "array"
+          },
+          "row_spacing": {
+            "default": null,
+            "exclusiveMinimum": 0,
+            "maximum": 1000000000000.0,
+            "minimum": -1000000000000.0,
+            "title": "Row Spacing",
+            "type": "number"
+          },
+          "rows": {
+            "default": null,
+            "maximum": 100,
+            "minimum": 1,
+            "title": "Rows",
+            "type": "integer"
+          },
+          "segments": {
+            "default": null,
+            "maximum": 192,
+            "minimum": 3,
+            "title": "Segments",
+            "type": "integer"
+          },
+          "side": {
+            "default": null,
+            "enum": [
+              "front",
+              "back",
+              "both"
+            ],
+            "title": "Side",
+            "type": "string"
+          },
+          "space": {
+            "default": null,
+            "enum": [
+              "world",
+              "parent",
+              "local",
+              "active"
+            ],
+            "title": "Space",
+            "type": "string"
+          },
+          "spacing": {
+            "default": null,
+            "exclusiveMinimum": 0,
+            "maximum": 1000000000000.0,
+            "minimum": -1000000000000.0,
+            "title": "Spacing",
+            "type": "number"
+          },
+          "start": {
+            "default": null,
+            "items": {
+              "maximum": 1000000000000.0,
+              "minimum": -1000000000000.0,
+              "type": "number"
+            },
+            "maxItems": 3,
+            "minItems": 3,
+            "title": "Start",
+            "type": "array"
+          },
+          "start_angle": {
+            "default": null,
+            "maximum": 1000000000000.0,
+            "minimum": -1000000000000.0,
+            "title": "Start Angle",
+            "type": "number"
+          },
+          "tag": {
+            "default": null,
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[^\\x00-\\x1f]+$",
+            "title": "Tag",
+            "type": "string"
+          },
+          "target": {
+            "default": null,
+            "pattern": "^(?:[1-9]\\d{0,18}(?:\\.[1-9]\\d{0,18}){0,31}|\\$[a-zA-Z]\\w{0,31})$",
+            "title": "Target",
+            "type": "string"
+          },
+          "targets": {
+            "default": null,
+            "items": {
+              "pattern": "^(?:[1-9]\\d{0,18}(?:\\.[1-9]\\d{0,18}){0,31}|\\$[a-zA-Z]\\w{0,31})$",
+              "type": "string"
+            },
+            "maxItems": 100,
+            "minItems": 1,
+            "title": "Targets",
+            "type": "array"
+          },
+          "thickness": {
+            "default": null,
+            "exclusiveMinimum": 0,
+            "maximum": 1000000000000.0,
+            "minimum": -1000000000000.0,
+            "title": "Thickness",
+            "type": "number"
+          },
+          "tolerance_mm": {
+            "default": null,
+            "maximum": 1000000000000.0,
+            "minimum": 0,
+            "title": "Tolerance Mm",
+            "type": "number"
+          },
+          "top_radius": {
+            "default": null,
+            "maximum": 1000000000000.0,
+            "minimum": 0,
+            "title": "Top Radius",
+            "type": "number"
+          },
+          "unit": {
+            "default": null,
+            "enum": [
+              "mm",
+              "cm",
+              "m",
+              "in",
+              "ft"
+            ],
+            "title": "Unit",
+            "type": "string"
+          },
+          "visible": {
+            "default": null,
+            "title": "Visible",
+            "type": "boolean"
+          },
+          "width": {
+            "default": null,
+            "exclusiveMinimum": 0,
+            "maximum": 1000000000000.0,
+            "minimum": -1000000000000.0,
+            "title": "Width",
+            "type": "number"
+          },
+          "x_axis": {
+            "default": null,
+            "items": {
+              "maximum": 1000000000000.0,
+              "minimum": -1000000000000.0,
+              "type": "number"
+            },
+            "maxItems": 3,
+            "minItems": 3,
+            "title": "X Axis",
+            "type": "array"
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "title": "Step",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "instance_id": {
+        "pattern": "^[0-9a-f]{32}$",
+        "title": "Instance Id",
+        "type": "string"
+      },
+      "model_id": {
+        "pattern": "^[0-9a-f]{32}$",
+        "title": "Model Id",
+        "type": "string"
+      },
+      "revision": {
+        "minimum": 0,
+        "title": "Revision",
+        "type": "integer"
+      },
+      "session_id": {
+        "pattern": "^[0-9a-f]{32}$",
+        "title": "Session Id",
+        "type": "string"
+      },
+      "operation_id": {
+        "description": "New UUID hex without hyphens. Never retry a lost edit.",
+        "pattern": "^[0-9a-f]{32}$",
+        "title": "Operation Id",
+        "type": "string"
+      },
+      "atomic": {
+        "const": true,
+        "default": true,
+        "title": "Atomic",
+        "type": "boolean"
+      },
+      "detail": {
+        "default": false,
+        "title": "Detail",
+        "type": "boolean"
+      },
+      "operations": {
+        "items": {
+          "$ref": "#/$defs/Step"
+        },
+        "maxItems": 100,
+        "minItems": 1,
+        "title": "Operations",
+        "type": "array"
+      }
+    },
+    "required": [
+      "instance_id",
+      "model_id",
+      "revision",
+      "session_id",
+      "operation_id",
+      "operations"
+    ],
+    "title": "Batch",
+    "type": "object"
+  },
+  "save_test_model": {
+    "additionalProperties": false,
+    "properties": {
+      "instance_id": {
+        "pattern": "^[0-9a-f]{32}$",
+        "title": "Instance Id",
+        "type": "string"
+      },
+      "model_id": {
+        "pattern": "^[0-9a-f]{32}$",
+        "title": "Model Id",
+        "type": "string"
+      },
+      "revision": {
+        "minimum": 0,
+        "title": "Revision",
+        "type": "integer"
+      },
+      "session_id": {
+        "pattern": "^[0-9a-f]{32}$",
+        "title": "Session Id",
+        "type": "string"
+      },
+      "operation_id": {
+        "description": "New UUID hex without hyphens. Never retry a lost edit.",
+        "pattern": "^[0-9a-f]{32}$",
+        "title": "Operation Id",
+        "type": "string"
+      }
+    },
+    "required": [
+      "instance_id",
+      "model_id",
+      "revision",
+      "session_id",
+      "operation_id"
+    ],
+    "title": "Edit",
+    "type": "object"
+  },
+  "get_operation_status": {
+    "additionalProperties": false,
+    "properties": {
+      "instance_id": {
+        "pattern": "^[0-9a-f]{32}$",
+        "title": "Instance Id",
+        "type": "string"
+      },
+      "model_id": {
+        "pattern": "^[0-9a-f]{32}$",
+        "title": "Model Id",
+        "type": "string"
+      },
+      "revision": {
+        "minimum": 0,
+        "title": "Revision",
+        "type": "integer"
+      },
+      "operation_id": {
+        "pattern": "^[0-9a-f]{32}$",
+        "title": "Operation Id",
+        "type": "string"
+      }
+    },
+    "required": [
+      "instance_id",
+      "model_id",
+      "revision",
+      "operation_id"
+    ],
+    "title": "Status",
+    "type": "object"
+  }
+}

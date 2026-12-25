@@ -1,0 +1,440 @@
+{
+  "audit_model": {
+    "additionalProperties": false,
+    "properties": {
+      "instance_id": {
+        "pattern": "^[0-9a-f]{32}$",
+        "title": "Instance Id",
+        "type": "string"
+      },
+      "model_id": {
+        "pattern": "^[0-9a-f]{32}$",
+        "title": "Model Id",
+        "type": "string"
+      },
+      "revision": {
+        "minimum": 0,
+        "title": "Revision",
+        "type": "integer"
+      },
+      "session_id": {
+        "pattern": "^[0-9a-f]{32}$",
+        "title": "Session Id",
+        "type": "string"
+      },
+      "action": {
+        "default": "start",
+        "enum": [
+          "start",
+          "next",
+          "cancel"
+        ],
+        "title": "Action",
+        "type": "string"
+      },
+      "cursor": {
+        "anyOf": [
+          {
+            "pattern": "^[0-9a-f]{32}$",
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Cursor"
+      },
+      "limit": {
+        "default": 50,
+        "maximum": 100,
+        "minimum": 1,
+        "title": "Limit",
+        "type": "integer"
+      },
+      "selection": {
+        "default": false,
+        "title": "Selection",
+        "type": "boolean"
+      },
+      "branch": {
+        "anyOf": [
+          {
+            "pattern": "^[1-9][0-9]{0,18}(\\.[1-9][0-9]{0,18}){0,31}$",
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Branch"
+      },
+      "region_mm": {
+        "anyOf": [
+          {
+            "items": {
+              "items": {
+                "maximum": 1000000000000.0,
+                "minimum": -1000000000000.0,
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            "maxItems": 2,
+            "minItems": 2,
+            "type": "array"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Region Mm"
+      },
+      "faces": {
+        "default": "none",
+        "enum": [
+          "none",
+          "planes",
+          "all"
+        ],
+        "title": "Faces",
+        "type": "string"
+      },
+      "min_area_m2": {
+        "default": 0,
+        "maximum": 10000000000.0,
+        "minimum": 0,
+        "title": "Min Area M2",
+        "type": "number"
+      }
+    },
+    "required": [
+      "instance_id",
+      "model_id",
+      "revision",
+      "session_id"
+    ],
+    "title": "Scan",
+    "type": "object"
+  },
+  "analyze_contact": {
+    "$defs": {
+      "Surface": {
+        "additionalProperties": false,
+        "properties": {
+          "path": {
+            "pattern": "^[1-9][0-9]{0,18}(\\.[1-9][0-9]{0,18}){0,31}$",
+            "title": "Path",
+            "type": "string"
+          },
+          "rings_mm": {
+            "items": {
+              "items": {
+                "items": {
+                  "maximum": 1000000000000.0,
+                  "minimum": -1000000000000.0,
+                  "type": "number"
+                },
+                "maxItems": 3,
+                "minItems": 3,
+                "type": "array"
+              },
+              "maxItems": 256,
+              "minItems": 3,
+              "type": "array"
+            },
+            "maxItems": 16,
+            "minItems": 1,
+            "title": "Rings Mm",
+            "type": "array"
+          }
+        },
+        "required": [
+          "path",
+          "rings_mm"
+        ],
+        "title": "Surface",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "host": {
+        "$ref": "#/$defs/Surface"
+      },
+      "body": {
+        "items": {
+          "$ref": "#/$defs/Surface"
+        },
+        "maxItems": 32,
+        "minItems": 1,
+        "title": "Body",
+        "type": "array"
+      },
+      "role": {
+        "default": "module",
+        "enum": [
+          "module",
+          "hardware"
+        ],
+        "title": "Role",
+        "type": "string"
+      },
+      "confirmed_host": {
+        "default": false,
+        "title": "Confirmed Host",
+        "type": "boolean"
+      },
+      "intended": {
+        "default": false,
+        "title": "Intended",
+        "type": "boolean"
+      },
+      "tolerance_mm": {
+        "default": 1,
+        "exclusiveMinimum": 0,
+        "maximum": 10,
+        "title": "Tolerance Mm",
+        "type": "number"
+      }
+    },
+    "required": [
+      "host",
+      "body"
+    ],
+    "title": "Contact",
+    "type": "object"
+  },
+  "compare_evidence": {
+    "$defs": {
+      "Claim": {
+        "additionalProperties": false,
+        "properties": {
+          "field": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[^\\x00-\\x1f]+$",
+            "title": "Field",
+            "type": "string"
+          },
+          "intended": {
+            "items": {
+              "$ref": "#/$defs/Observation"
+            },
+            "maxItems": 8,
+            "title": "Intended",
+            "type": "array"
+          },
+          "observed": {
+            "items": {
+              "$ref": "#/$defs/Observation"
+            },
+            "maxItems": 8,
+            "title": "Observed",
+            "type": "array"
+          },
+          "inference": {
+            "anyOf": [
+              {
+                "maxLength": 128,
+                "minLength": 1,
+                "pattern": "^[^\\x00-\\x1f]+$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Inference"
+          },
+          "tolerance": {
+            "default": 0,
+            "maximum": 1000000000.0,
+            "minimum": 0,
+            "title": "Tolerance",
+            "type": "number"
+          },
+          "scope": {
+            "default": "compare",
+            "enum": [
+              "compare",
+              "not_modeled",
+              "not_applicable"
+            ],
+            "title": "Scope",
+            "type": "string"
+          },
+          "consequence": {
+            "default": "Do not rely on this field until verified",
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[^\\x00-\\x1f]+$",
+            "title": "Consequence",
+            "type": "string"
+          },
+          "evidence_needed": {
+            "default": "Dated source and independent measurement",
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[^\\x00-\\x1f]+$",
+            "title": "Evidence Needed",
+            "type": "string"
+          },
+          "next_action": {
+            "default": "Check source revision, scope and units",
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[^\\x00-\\x1f]+$",
+            "title": "Next Action",
+            "type": "string"
+          }
+        },
+        "required": [
+          "field"
+        ],
+        "title": "Claim",
+        "type": "object"
+      },
+      "Observation": {
+        "additionalProperties": false,
+        "properties": {
+          "source": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[^\\x00-\\x1f]+$",
+            "title": "Source",
+            "type": "string"
+          },
+          "revision": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[^\\x00-\\x1f]+$",
+            "title": "Revision",
+            "type": "string"
+          },
+          "locator": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[^\\x00-\\x1f]+$",
+            "title": "Locator",
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "manuscript",
+              "cad",
+              "native",
+              "manual",
+              "simulation",
+              "datasheet"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "maxLength": 128,
+                "minLength": 1,
+                "pattern": "^[^\\x00-\\x1f]+$",
+                "type": "string"
+              },
+              {
+                "maximum": 1000000000000.0,
+                "minimum": -1000000000000.0,
+                "type": "number"
+              }
+            ],
+            "title": "Value"
+          },
+          "unit": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[^\\x00-\\x1f]+$",
+            "title": "Unit",
+            "type": "string"
+          },
+          "confidence": {
+            "default": "low",
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ],
+            "title": "Confidence",
+            "type": "string"
+          },
+          "warning": {
+            "anyOf": [
+              {
+                "maxLength": 128,
+                "minLength": 1,
+                "pattern": "^[^\\x00-\\x1f]+$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Warning"
+          }
+        },
+        "required": [
+          "source",
+          "revision",
+          "locator",
+          "kind",
+          "value",
+          "unit"
+        ],
+        "title": "Observation",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "version": {
+        "const": "1",
+        "default": "1",
+        "title": "Version",
+        "type": "string"
+      },
+      "project": {
+        "maxLength": 128,
+        "minLength": 1,
+        "pattern": "^[^\\x00-\\x1f]+$",
+        "title": "Project",
+        "type": "string"
+      },
+      "revision": {
+        "maxLength": 128,
+        "minLength": 1,
+        "pattern": "^[^\\x00-\\x1f]+$",
+        "title": "Revision",
+        "type": "string"
+      },
+      "claims": {
+        "items": {
+          "$ref": "#/$defs/Claim"
+        },
+        "maxItems": 32,
+        "minItems": 1,
+        "title": "Claims",
+        "type": "array"
+      }
+    },
+    "required": [
+      "project",
+      "revision",
+      "claims"
+    ],
+    "title": "Profile",
+    "type": "object"
+  }
+}

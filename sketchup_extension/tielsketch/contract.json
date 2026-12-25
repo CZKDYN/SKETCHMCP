@@ -1,0 +1,837 @@
+{
+  "create_point": {
+    "tool": "create_geometry",
+    "fields": [
+      "origin?",
+      "normal?",
+      "x_axis?",
+      "rotation?",
+      "parent?",
+      "space?",
+      "name?",
+      "material?",
+      "tag?",
+      "attributes?",
+      "expected_mm?",
+      "tolerance_mm?"
+    ]
+  },
+  "create_line": {
+    "tool": "create_geometry",
+    "fields": [
+      "start",
+      "end",
+      "origin?",
+      "normal?",
+      "x_axis?",
+      "rotation?",
+      "parent?",
+      "space?",
+      "name?",
+      "material?",
+      "tag?",
+      "attributes?",
+      "expected_mm?",
+      "tolerance_mm?"
+    ]
+  },
+  "create_polyline": {
+    "tool": "create_geometry",
+    "fields": [
+      "points",
+      "closed?",
+      "origin?",
+      "normal?",
+      "x_axis?",
+      "rotation?",
+      "parent?",
+      "space?",
+      "name?",
+      "material?",
+      "tag?",
+      "attributes?",
+      "expected_mm?",
+      "tolerance_mm?"
+    ]
+  },
+  "create_arc": {
+    "tool": "create_geometry",
+    "fields": [
+      "radius",
+      "angle",
+      "start_angle?",
+      "segments?",
+      "origin?",
+      "normal?",
+      "x_axis?",
+      "rotation?",
+      "parent?",
+      "space?",
+      "name?",
+      "material?",
+      "tag?",
+      "attributes?",
+      "expected_mm?",
+      "tolerance_mm?"
+    ]
+  },
+  "create_circle": {
+    "tool": "create_geometry",
+    "fields": [
+      "radius?",
+      "diameter?",
+      "segments?",
+      "face?",
+      "origin?",
+      "normal?",
+      "x_axis?",
+      "rotation?",
+      "parent?",
+      "space?",
+      "name?",
+      "material?",
+      "tag?",
+      "attributes?",
+      "expected_mm?",
+      "tolerance_mm?"
+    ]
+  },
+  "create_rectangle": {
+    "tool": "create_geometry",
+    "fields": [
+      "width",
+      "depth",
+      "origin?",
+      "normal?",
+      "x_axis?",
+      "rotation?",
+      "parent?",
+      "space?",
+      "name?",
+      "material?",
+      "tag?",
+      "attributes?",
+      "expected_mm?",
+      "tolerance_mm?"
+    ]
+  },
+  "create_polygon": {
+    "tool": "create_geometry",
+    "fields": [
+      "points?",
+      "radius?",
+      "segments?",
+      "origin?",
+      "normal?",
+      "x_axis?",
+      "rotation?",
+      "parent?",
+      "space?",
+      "name?",
+      "material?",
+      "tag?",
+      "attributes?",
+      "expected_mm?",
+      "tolerance_mm?"
+    ]
+  },
+  "create_face": {
+    "tool": "create_geometry",
+    "fields": [
+      "points",
+      "origin?",
+      "normal?",
+      "x_axis?",
+      "rotation?",
+      "parent?",
+      "space?",
+      "name?",
+      "material?",
+      "tag?",
+      "attributes?",
+      "expected_mm?",
+      "tolerance_mm?"
+    ]
+  },
+  "create_box": {
+    "tool": "create_geometry",
+    "fields": [
+      "width",
+      "depth",
+      "height",
+      "origin?",
+      "normal?",
+      "x_axis?",
+      "rotation?",
+      "parent?",
+      "space?",
+      "name?",
+      "material?",
+      "tag?",
+      "attributes?",
+      "expected_mm?",
+      "tolerance_mm?"
+    ]
+  },
+  "create_cylinder": {
+    "tool": "create_geometry",
+    "fields": [
+      "radius?",
+      "diameter?",
+      "height",
+      "segments?",
+      "origin?",
+      "normal?",
+      "x_axis?",
+      "rotation?",
+      "parent?",
+      "space?",
+      "name?",
+      "material?",
+      "tag?",
+      "attributes?",
+      "expected_mm?",
+      "tolerance_mm?"
+    ]
+  },
+  "create_cone": {
+    "tool": "create_geometry",
+    "fields": [
+      "radius",
+      "top_radius?",
+      "height",
+      "segments?",
+      "origin?",
+      "normal?",
+      "x_axis?",
+      "rotation?",
+      "parent?",
+      "space?",
+      "name?",
+      "material?",
+      "tag?",
+      "attributes?",
+      "expected_mm?",
+      "tolerance_mm?"
+    ]
+  },
+  "create_sphere": {
+    "tool": "create_geometry",
+    "fields": [
+      "radius",
+      "segments?",
+      "origin?",
+      "normal?",
+      "x_axis?",
+      "rotation?",
+      "parent?",
+      "space?",
+      "name?",
+      "material?",
+      "tag?",
+      "attributes?",
+      "expected_mm?",
+      "tolerance_mm?"
+    ]
+  },
+  "create_prism": {
+    "tool": "create_geometry",
+    "fields": [
+      "points",
+      "height",
+      "origin?",
+      "normal?",
+      "x_axis?",
+      "rotation?",
+      "parent?",
+      "space?",
+      "name?",
+      "material?",
+      "tag?",
+      "attributes?",
+      "expected_mm?",
+      "tolerance_mm?"
+    ]
+  },
+  "create_extrusion": {
+    "tool": "create_geometry",
+    "fields": [
+      "points",
+      "distance",
+      "origin?",
+      "normal?",
+      "x_axis?",
+      "rotation?",
+      "parent?",
+      "space?",
+      "name?",
+      "material?",
+      "tag?",
+      "attributes?",
+      "expected_mm?",
+      "tolerance_mm?"
+    ]
+  },
+  "create_sweep": {
+    "tool": "create_geometry",
+    "fields": [
+      "profile",
+      "points",
+      "origin?",
+      "normal?",
+      "x_axis?",
+      "rotation?",
+      "parent?",
+      "space?",
+      "name?",
+      "material?",
+      "tag?",
+      "attributes?",
+      "expected_mm?",
+      "tolerance_mm?"
+    ]
+  },
+  "create_pipe": {
+    "tool": "create_geometry",
+    "fields": [
+      "diameter",
+      "thickness",
+      "length",
+      "segments?",
+      "origin?",
+      "normal?",
+      "x_axis?",
+      "rotation?",
+      "parent?",
+      "space?",
+      "name?",
+      "material?",
+      "tag?",
+      "attributes?",
+      "expected_mm?",
+      "tolerance_mm?"
+    ]
+  },
+  "create_hollow_box": {
+    "tool": "create_geometry",
+    "fields": [
+      "width",
+      "height",
+      "thickness",
+      "length",
+      "origin?",
+      "normal?",
+      "x_axis?",
+      "rotation?",
+      "parent?",
+      "space?",
+      "name?",
+      "material?",
+      "tag?",
+      "attributes?",
+      "expected_mm?",
+      "tolerance_mm?"
+    ]
+  },
+  "push_pull_face": {
+    "tool": "create_geometry",
+    "fields": [
+      "target",
+      "distance",
+      "expected_mm?",
+      "tolerance_mm?"
+    ]
+  },
+  "move_entity": {
+    "tool": "transform_geometry",
+    "fields": [
+      "target",
+      "space?",
+      "expected_mm?",
+      "tolerance_mm?",
+      "offset?",
+      "position?"
+    ]
+  },
+  "rotate_entity": {
+    "tool": "transform_geometry",
+    "fields": [
+      "target",
+      "space?",
+      "expected_mm?",
+      "tolerance_mm?",
+      "axis",
+      "angle",
+      "pivot?"
+    ]
+  },
+  "scale_entity": {
+    "tool": "transform_geometry",
+    "fields": [
+      "target",
+      "space?",
+      "expected_mm?",
+      "tolerance_mm?",
+      "factors",
+      "pivot?"
+    ]
+  },
+  "resize_entity": {
+    "tool": "transform_geometry",
+    "fields": [
+      "target",
+      "dimensions",
+      "pivot?",
+      "tolerance_mm?"
+    ]
+  },
+  "copy_entity": {
+    "tool": "transform_geometry",
+    "fields": [
+      "target",
+      "space?",
+      "independent?",
+      "name?",
+      "offset?",
+      "angle?",
+      "axis?",
+      "pivot?"
+    ]
+  },
+  "mirror_entity": {
+    "tool": "transform_geometry",
+    "fields": [
+      "target",
+      "space?",
+      "expected_mm?",
+      "tolerance_mm?",
+      "normal",
+      "pivot?"
+    ]
+  },
+  "align_entities": {
+    "tool": "transform_geometry",
+    "fields": [
+      "targets",
+      "axis_index",
+      "edge"
+    ]
+  },
+  "distribute_entities": {
+    "tool": "transform_geometry",
+    "fields": [
+      "targets",
+      "axis_index",
+      "distribution",
+      "gap?",
+      "length?"
+    ]
+  },
+  "create_linear_array": {
+    "tool": "transform_geometry",
+    "fields": [
+      "target",
+      "space?",
+      "independent?",
+      "name?",
+      "quantity",
+      "direction",
+      "spacing"
+    ]
+  },
+  "create_rectangular_array": {
+    "tool": "transform_geometry",
+    "fields": [
+      "target",
+      "space?",
+      "independent?",
+      "name?",
+      "rows",
+      "columns",
+      "row_spacing",
+      "column_spacing",
+      "row_axis?",
+      "column_axis?"
+    ]
+  },
+  "create_radial_array": {
+    "tool": "transform_geometry",
+    "fields": [
+      "target",
+      "space?",
+      "independent?",
+      "name?",
+      "quantity",
+      "center",
+      "axis",
+      "radius",
+      "angle?",
+      "orient?"
+    ]
+  },
+  "transform_entities": {
+    "tool": "transform_geometry",
+    "fields": [
+      "targets",
+      "offset?",
+      "angle?",
+      "axis?",
+      "factors?",
+      "pivot?",
+      "space?"
+    ]
+  },
+  "create_group": {
+    "tool": "manage_entities",
+    "fields": [
+      "origin?",
+      "normal?",
+      "x_axis?",
+      "rotation?",
+      "parent?",
+      "space?",
+      "name?",
+      "material?",
+      "tag?",
+      "attributes?"
+    ]
+  },
+  "create_component": {
+    "tool": "manage_entities",
+    "fields": [
+      "name",
+      "origin?",
+      "normal?",
+      "x_axis?",
+      "rotation?",
+      "parent?",
+      "space?",
+      "material?",
+      "tag?",
+      "attributes?"
+    ]
+  },
+  "group_entities": {
+    "tool": "manage_entities",
+    "fields": [
+      "targets",
+      "name?"
+    ]
+  },
+  "ungroup_entities": {
+    "tool": "manage_entities",
+    "fields": [
+      "target"
+    ]
+  },
+  "rename_entity": {
+    "tool": "manage_entities",
+    "fields": [
+      "target",
+      "name"
+    ]
+  },
+  "create_component_instance": {
+    "tool": "manage_entities",
+    "fields": [
+      "target",
+      "offset?",
+      "name?",
+      "space?"
+    ]
+  },
+  "convert_group_to_component": {
+    "tool": "manage_entities",
+    "fields": [
+      "target",
+      "name"
+    ]
+  },
+  "make_unique": {
+    "tool": "manage_entities",
+    "fields": [
+      "target"
+    ]
+  },
+  "lock_entity": {
+    "tool": "manage_entities",
+    "fields": [
+      "target"
+    ]
+  },
+  "unlock_entity": {
+    "tool": "manage_entities",
+    "fields": [
+      "target"
+    ]
+  },
+  "hide_entity": {
+    "tool": "manage_entities",
+    "fields": [
+      "target"
+    ]
+  },
+  "show_entity": {
+    "tool": "manage_entities",
+    "fields": [
+      "target"
+    ]
+  },
+  "select_entities": {
+    "tool": "manage_entities",
+    "fields": [
+      "targets"
+    ]
+  },
+  "clear_selection": {
+    "tool": "manage_entities",
+    "fields": []
+  },
+  "set_entity_attributes": {
+    "tool": "manage_entities",
+    "fields": [
+      "target",
+      "attributes"
+    ]
+  },
+  "update_entity_attributes": {
+    "tool": "manage_entities",
+    "fields": [
+      "target",
+      "attributes"
+    ]
+  },
+  "create_material": {
+    "tool": "manage_materials",
+    "fields": [
+      "name",
+      "color",
+      "opacity?"
+    ]
+  },
+  "apply_material": {
+    "tool": "manage_materials",
+    "fields": [
+      "target",
+      "material",
+      "side?"
+    ]
+  },
+  "change_material_color": {
+    "tool": "manage_materials",
+    "fields": [
+      "material",
+      "color"
+    ]
+  },
+  "set_material_opacity": {
+    "tool": "manage_materials",
+    "fields": [
+      "material",
+      "opacity"
+    ]
+  },
+  "remove_material_assignment": {
+    "tool": "manage_materials",
+    "fields": [
+      "target",
+      "side?"
+    ]
+  },
+  "create_tag": {
+    "tool": "manage_tags",
+    "fields": [
+      "name",
+      "folder?"
+    ]
+  },
+  "assign_tag": {
+    "tool": "manage_tags",
+    "fields": [
+      "target",
+      "tag"
+    ]
+  },
+  "rename_tag": {
+    "tool": "manage_tags",
+    "fields": [
+      "tag",
+      "name"
+    ]
+  },
+  "set_tag_visibility": {
+    "tool": "manage_tags",
+    "fields": [
+      "tag",
+      "visible"
+    ]
+  },
+  "create_tag_folder": {
+    "tool": "manage_tags",
+    "fields": [
+      "name"
+    ]
+  },
+  "organize_entities": {
+    "tool": "manage_tags",
+    "fields": [
+      "targets",
+      "tag"
+    ]
+  },
+  "get_entity_attributes": {
+    "tool": "inspect_properties",
+    "fields": [
+      "target"
+    ]
+  },
+  "get_entity_material": {
+    "tool": "inspect_properties",
+    "fields": [
+      "target"
+    ]
+  },
+  "list_material_usage": {
+    "tool": "inspect_properties",
+    "fields": [
+      "material"
+    ]
+  },
+  "get_tag_entities": {
+    "tool": "inspect_properties",
+    "fields": [
+      "tag"
+    ]
+  },
+  "measure_face_area": {
+    "tool": "measure_geometry",
+    "fields": [
+      "target"
+    ]
+  },
+  "measure_surface_area": {
+    "tool": "measure_geometry",
+    "fields": [
+      "target"
+    ]
+  },
+  "measure_volume": {
+    "tool": "measure_geometry",
+    "fields": [
+      "target"
+    ]
+  },
+  "measure_perimeter": {
+    "tool": "measure_geometry",
+    "fields": [
+      "target"
+    ]
+  },
+  "measure_height": {
+    "tool": "measure_geometry",
+    "fields": [
+      "target"
+    ]
+  },
+  "measure_slope": {
+    "tool": "measure_geometry",
+    "fields": [
+      "target"
+    ]
+  },
+  "get_face_normal": {
+    "tool": "measure_geometry",
+    "fields": [
+      "target"
+    ]
+  },
+  "get_face_vertices": {
+    "tool": "measure_geometry",
+    "fields": [
+      "target"
+    ]
+  },
+  "get_entity_center": {
+    "tool": "measure_geometry",
+    "fields": [
+      "target"
+    ]
+  },
+  "get_world_coordinates": {
+    "tool": "measure_geometry",
+    "fields": [
+      "target"
+    ]
+  },
+  "get_entity_dimensions": {
+    "tool": "measure_geometry",
+    "fields": [
+      "target"
+    ]
+  },
+  "get_bounding_box": {
+    "tool": "measure_geometry",
+    "fields": [
+      "target"
+    ]
+  },
+  "check_solid": {
+    "tool": "measure_geometry",
+    "fields": [
+      "target"
+    ]
+  },
+  "validate_geometry": {
+    "tool": "measure_geometry",
+    "fields": [
+      "target"
+    ]
+  },
+  "verify_dimensions": {
+    "tool": "measure_geometry",
+    "fields": [
+      "target",
+      "expected_mm",
+      "tolerance_mm?"
+    ]
+  },
+  "check_intersections": {
+    "tool": "measure_geometry",
+    "fields": [
+      "target",
+      "other"
+    ]
+  },
+  "check_clearance": {
+    "tool": "measure_geometry",
+    "fields": [
+      "target",
+      "other",
+      "clearance_mm?"
+    ]
+  },
+  "measure_distance": {
+    "tool": "measure_geometry",
+    "fields": [
+      "start",
+      "end",
+      "space?",
+      "target?"
+    ]
+  },
+  "measure_angle": {
+    "tool": "measure_geometry",
+    "fields": [
+      "vector_a",
+      "vector_b",
+      "space?",
+      "target?"
+    ]
+  },
+  "delete_entity": {
+    "tool": "delete_entity",
+    "fields": [
+      "target"
+    ]
+  }
+}

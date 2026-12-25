@@ -1,0 +1,29 @@
+[build-system]
+requires = ["hatchling==1.27.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "tielsketch-mcp"
+version = "0.9.0rc1"
+description = "Guarded native SketchUp modeling for Codex"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "mcp==2.4.0",
+    "pillow>=11,<15",
+    "pydantic==2.14.4",
+    "pywin32==312; sys_platform == 'win32'",
+    "shapely==2.1.2",
+]
+
+[dependency-groups]
+dev = ["pytest==9.2.0"]
+
+[project.scripts]
+tielsketch = "tielsketch_mcp.server:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests/unit", "tests/protocol", "tests/integration"]
+addopts = "-ra"
+
+[tool.uv]
+environments = ["sys_platform == 'win32' and platform_machine == 'AMD64'"]

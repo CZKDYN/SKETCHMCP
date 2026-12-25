@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<title>TielSketch status</title>
+<style>
+*{box-sizing:border-box}
+body{font:14px/1.38 "Segoe UI",sans-serif;color:#19344b;background:#eff4f7;margin:0}
+header{background:#123149;color:white;padding:16px 20px 19px}
+h1{display:flex;align-items:center;gap:8px;font-size:15px;margin:0 0 14px;font-weight:600}
+svg{color:#6de4cc;width:24px}
+#version{margin-left:auto;font-size:12px;font-weight:400;color:#c8dee9}
+#status{font-size:21px;font-weight:600}
+#status:before{content:"";display:inline-block;width:10px;height:10px;border-radius:100%;background:#afbecb;margin:0 10px 2px 0}
+[data-state="Connected"] #status:before{background:#5dedbc}
+[data-state="Emergency stop"] #status:before,[data-state="Error"] #status:before{background:#ff978b}
+main{padding:15px 20px 0}
+h2{font-size:11px;text-transform:uppercase;letter-spacing:1.4px;color:#46647c;margin:0 0 5px}
+#title{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:18px;font-weight:600}
+#target,small{display:block;color:#465e71;font-size:13px;margin-top:3px}
+dl{margin:13px 0 10px;background:white;border:1px solid #d3dfe7;border-radius:10px;padding:0 13px}
+dl div{display:flex;justify-content:space-between;padding:9px 0;align-items:center;border-top:1px solid #e1eaf1}
+dl div:first-child{border:0}
+dd{margin:0;font-weight:600;color:#126556}
+dd.granted{color:#933700;background:#fff0d7;padding:1px 6px;border-radius:4px}
+details{font-size:13px;color:#284b66}
+summary{cursor:pointer;font-weight:600;padding:4px 0}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.6 Consolas,monospace;margin:5px 0}
+footer{position:sticky;bottom:0;background:#eff4f7;padding:12px 20px 15px}
+button{width:100%;font:600 15px "Segoe UI";display:flex;align-items:center;justify-content:center;gap:9px;cursor:pointer;border:1px solid #b52c33;background:white;color:#a21d29;border-radius:8px;padding:10px}
+button:before{content:"";background:currentColor;width:11px;height:11px;border-radius:2px}
+button:hover{background:#a21d29;color:white}
+button:focus-visible,summary:focus-visible{outline:3px solid #008597;outline-offset:2px}
+footer small{font-size:12px}
+</style>
+</head>
+<body>
+<header>
+<h1><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 1 22 6.5v11L12 23 2 17.5v-11zM2 6.5l10 5.6 10-5.6M12 12v11M7 9.3l10-5.6"/></svg>TielSketch MCP<span id="version"></span></h1>
+<div id="status" role="status">Checking connection</div>
+</header>
+<main>
+<h2>Active model</h2>
+<bdi id="title">—</bdi>
+<small id="target"></small>
+<dl>
+<div><dt>Geometry editing</dt><dd id="mode">—</dd></div>
+<div><dt>Camera and viewport</dt><dd id="camera">—</dd></div>
+<div><dt>Delete once</dt><dd id="deletion">—</dd></div>
+</dl>
+<small id="hint"></small>
+<details><summary>Connection details</summary><pre id="info"></pre></details>
+</main>
+<footer>
+<button type="button" id="stop">Emergency stop</button>
+<small>Disconnects all clients and clears permissions. Cannot undo a completed change.</small>
+</footer>
+<script src="status.js"></script>
+</body></html>

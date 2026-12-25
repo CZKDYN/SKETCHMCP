@@ -1,0 +1,43 @@
+# Local interpreters and Python tooling
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage*
+htmlcov/
+build/
+dist/
+# Secrets, workstation settings and session state
+.env
+.env.*
+!.env.example
+.codex/
+.local/
+runtime/
+*.key
+*.pem
+*.log
+*.pid
+*.sock
+# Models, backups and generated deliverables
+*.[sS][kK][pPbB]
+*.rbz
+*.tmp
+*.bak
+backups/
+captures/
+releases/*
+!releases/README.md
+tests/live_sketchup/outputs/
+# OS and editor files
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+*.swp
+*.env
